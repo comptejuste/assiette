@@ -55,3 +55,5 @@
 .rond.g48 { width: 52px; height: 52px; }
 .legende .pt { width: 3px; height: 3px; border-radius: 50%; background: var(--encre-3); align-self: center; margin-inline: 3px; flex: none; }
 .legende { animation: apparait 0.35s; }
+.autre { display: flex; justify-content: center; margin-top: 16px; }
+.autre + .bloc { margin-top: 20px; }

@@ -146,7 +146,7 @@ salade-grecque | bowl | The bowl holds a Greek salad with large tomato and cucum
 omelette-comte | plate | The plate holds a folded golden omelette filled with sliced mushrooms and melted cheese, with a green salad and one slice of wholemeal bread.
 tempeh-laque | bowl | The bowl holds glossy brown glazed tempeh slices with sesame seeds, brown rice and halved bright green pak choi.
 soupe-pois-casses | bowl | The bowl holds a thick smooth green split pea soup topped with golden bread croutons and a swirl of cream.
-quesadillas | plate | The plate holds four golden toasted folded tortilla triangles filled with melted cheese, black beans and corn, with a small round dollop of white cream in the middle.
+quesadillas | plate | The plate holds two flour tortillas folded in half into closed half-moon shapes, flat, pan-toasted with brown spots, each cut in two, stacked and overlapping, with melted cheddar, black beans and corn peeking out only at the cut edges, and a small bowl of white yogurt sauce. Plain closed tortilla on top, not a pizza, no toppings on top.
 pizza-maison | plate | The plate holds a small whole round pizza with tomato sauce, melted mozzarella, sliced mushrooms, ham and fresh rocket.
 ramen-miso | bowl | The bowl holds a miso ramen with noodles, tofu cubes, sliced shiitake mushrooms, spinach, bean sprouts and a halved soft-boiled egg in clear brown broth.
 couscous-legumes | plate | The plate holds fluffy couscous with large pieces of carrot, turnip and courgette, chickpeas and a light tomato broth, with coriander.

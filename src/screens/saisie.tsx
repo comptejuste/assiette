@@ -239,12 +239,18 @@ function Reglage({ i, on }: { i: Item; on: (q: number) => void }) {
 
 const aliment = (id: string): Food | undefined => FOOD[id] ?? state.value.mesAliments.find((f) => f.id === id)
 
-export function Recherche({ lieu, on }: { lieu: Lieu; on?: (i: Item) => void }) {
+/** Un repas mangé en dehors des plats de l'app : photo, phrase, aliment ou calories. */
+export const ouvrirAutre = (lieu: Lieu) => ouvrir(() => <Recherche lieu={lieu} autre />)
+
+/** `autre` : on n'est parti d'aucun repas précis, il se choisit donc ici, et le clavier reste fermé pour montrer les choix. */
+export function Recherche({ lieu: l0, on, autre }: { lieu: Lieu; on?: (i: Item) => void; autre?: boolean }) {
+  const [s, setS] = useState(l0.s)
+  const lieu = { d: l0.d, s }
   const [q, setQ] = useState('')
   const [charge, setCharge] = useState(false)
   const champ = useRef<HTMLInputElement>(null)
   const stop = useRef<AbortController>(null)
-  useEffect(() => { champ.current?.focus({ preventScroll: true }); return () => stop.current?.abort() }, [])
+  useEffect(() => { if (!autre) champ.current?.focus({ preventScroll: true }); return () => stop.current?.abort() }, [])
   const ids = useMemo(() => recents.value.flatMap((e) => (e.items?.length === 1 && e.items[0]!.a ? [e.items[0]!.a!] : [])), [recents.value])
   const l = useMemo(() => chercher(q, state.value.mesAliments, ids, 40), [q, state.value.mesAliments])
   const choisir = (f: Food, q0?: number) => ouvrir(() => <Quantite f={f} lieu={lieu} q0={q0} on={on ? (i) => { on(i); fermer() } : undefined} />)
@@ -266,12 +272,13 @@ export function Recherche({ lieu, on }: { lieu: Lieu; on?: (i: Item) => void }) 
   }
 
   return (
-    <Feuille titre={on ? 'Ajouter un ingrédient' : `Ajouter ${AU_SLOT[lieu.s]}`} haute tete={
+    <Feuille titre={on ? 'Ajouter un ingrédient' : autre ? 'Qu’as-tu mangé ?' : `Ajouter ${AU_SLOT[lieu.s]}`} haute tete={
       <div class="g" style={{ flex: 'none', paddingBottom: 12 }}>
         <label class="champ"><Icone n="magnifier" t={20} />
-          <input ref={champ} type="search" value={q} maxLength={200} onInput={(e) => setQ(e.currentTarget.value)} placeholder="Un aliment, ou décris ton repas" enterkeyhint="search" autocomplete="off" autocorrect="off" aria-label="Chercher un aliment" onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }} />
+          <input ref={champ} type="search" value={q} maxLength={200} onInput={(e) => setQ(e.currentTarget.value)} placeholder={autre ? 'Ex. : kebab, frites et un coca' : 'Un aliment, ou décris ton repas'} enterkeyhint="search" autocomplete="off" autocorrect="off" aria-label="Chercher un aliment" onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }} />
           {q && <button class="rond" style={{ background: 'none' }} aria-label="Effacer" onClick={() => { setQ(''); champ.current?.focus() }}><Icone n="x" t={14} /></button>}
         </label>
+        {autre && <div style={{ marginTop: 12 }}><ChoixSlot v={s} on={setS} /></div>}
       </div>
     }>
       {q.trim().length > 2 && (
@@ -314,7 +321,8 @@ function Vierge({ lieu, on, choisir }: { lieu: Lieu; on?: (i: Item) => void; cho
   }
   return (
     <>
-      <div class="raccourcis">
+      <div class={`raccourcis${on ? '' : ' quatre'}`}>
+        {!on && <Raccourci i="camera" n="Prendre en photo" on={() => ouvrir(() => <Scan lieu={lieu} />)} />}
         <Raccourci i="barcode" n="Code-barres" on={() => ouvrir(() => <Scan lieu={lieu} mode="code" on={on} />)} />
         <Raccourci i="plusSquare" n="Créer un aliment" on={() => ouvrir(() => <Creer apres={(f) => { fermer(); choisir(f) }} />)} />
         {!on && <Raccourci i="fork" n="Juste des calories" on={() => ouvrir(() => <Libre lieu={lieu} />)} />}

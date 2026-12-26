@@ -20,6 +20,8 @@
 .estimer { border-radius: 24px; min-height: 66px; margin-bottom: 8px; }
 .coupe { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .raccourcis { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
+.raccourcis.quatre { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+.quatre .raccourci { grid-template-columns: auto 1fr; justify-items: start; align-items: center; gap: 10px; min-height: 60px; padding: 10px 14px; text-align: left; font-size: 14px; }
 .raccourci { display: grid; justify-items: center; align-content: center; gap: 8px; min-height: 92px; padding: 10px 8px; border-radius: 24px; background: var(--surface); font-size: 13px; line-height: 1.25; font-weight: 500; text-align: center; }
 .saisie-n { width: 84px; text-align: right; font-size: 17px; height: 36px; }
 label.ligne:focus-within { background: var(--creux); }

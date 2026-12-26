@@ -9,7 +9,7 @@ import { dire, ouvrir, tic } from '../ui/nav'
 import { Compte, Filet, Inter, MACROS, Vide, Vignette, Assiette } from '../ui/bits'
 import { Icone } from '../ui/icons'
 import { ouvrirPlat } from './fiche'
-import { modifierEntree, Recherche, supprimerAvecAnnuler } from './saisie'
+import { modifierEntree, ouvrirAutre, Recherche, supprimerAvecAnnuler } from './saisie'
 import { Avatar } from './profil'
 import { Pesee } from './progres'
 import { jourVu } from './jour'
@@ -66,7 +66,13 @@ export function Journal() {
         </div>
       )}
 
-      <div class="g large" style={{ marginTop: 30 }}>
+      <div class="g large" style={{ marginTop: 26 }}>
+        <button class="ligne pesee touche" onClick={() => { tic(); ouvrirAutre({ d, s: slotCourant.value }) }}>
+          <Icone n="plusSquare" t={24} c="bleu" /><span class="pousse"><span class="t3" style={{ display: 'block' }}>Ajouter un repas</span><span class="xs gris">Une photo, une phrase ou un aliment</span></span><Icone n="caretRight" t={13} c="pale" />
+        </button>
+      </div>
+
+      <div class="g large" style={{ marginTop: 26 }}>
         {slots.map((s) => <Repas key={s} s={s} d={d} />)}
       </div>
 

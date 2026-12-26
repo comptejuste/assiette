@@ -13,6 +13,7 @@ import { Feuille } from '../ui/sheet'
 import { Assiette, Segments } from '../ui/bits'
 import { Icone } from '../ui/icons'
 import { manger, ouvrirPlat } from './fiche'
+import { ouvrirAutre } from './saisie'
 import { ouvrirJournee } from './journee'
 import { Placard } from './placard'
 import { Avatar } from './profil'
@@ -59,6 +60,8 @@ export function Plats() {
       {l.length ? <Vitrine key={`${slot}${tirage}`} l={l} slot={slot} autres={() => { tic(); setTirage(tirage + 1) }} /> : (
         <div class="vide-etat gris"><p class="equi">Aucun plat ne passe tes exclusions pour ce repas. Tu peux les ajuster dans ton profil.</p></div>
       )}
+
+      <div class="autre"><button class="puce" onClick={() => { tic(); ouvrirAutre({ d: j, s: slot }) }}><Icone n="pencil" t={17} />J’ai mangé autre chose</button></div>
 
       <MaJournee />
 
@@ -171,7 +174,7 @@ function MaJournee() {
   const t = totalMenu(m)
   const deja = demain ? 0 : totalLe(j)[0]
   return (
-    <section class="g large bloc" style={{ marginTop: 34 }}>
+    <section class="g large bloc">
       <button class="menu-jour touche" onClick={() => ouvrirJournee(d)}>
         <span class="rang entre">
           <span class="pousse">
