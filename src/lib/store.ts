@@ -1,5 +1,5 @@
 import { batch, computed, signal } from '@preact/signals'
-import type { Courses, Cuisson, Entry, Food, Item, JourPrevu, Profile, Reglages, Slot, State, Targets, Vals, Weight } from './types'
+import type { Courses, Cuisson, Entry, Food, Item, JourPrevu, Perso, Profile, Reglages, Slot, State, Targets, Vals, Weight } from './types'
 import { clesPhotos, ecrire, ecrirePhoto, lire, supprimerPhoto, toutEffacer } from './db'
 import { besoins, cibleDuJour, cibleEau, cibleRepas, clamp, estSeance, slotDeLHeure, SLOTS, sum, trie, ZERO } from './nutrition'
 import { composerMenu, noter, recommander, type Contexte, type Menu, type Suggestion } from './recommend'
@@ -7,9 +7,10 @@ import { convient, dose, items, MAX_X, MIN_X, RECIPE } from './recipes'
 import { articles, cocherArticle, devinerRayon, elaguer, solder, type Article } from './courses'
 import { composerSemaine, type JourVoulu } from './semaine'
 import { addDays, iso } from './dates'
+import { inscrire, persoValide } from './persos'
 
 export const VIDE: State = {
-  v: 1, profil: null, poids: [], journal: [], eau: {}, seances: {}, favoris: [], masques: [], mesAliments: [], menus: {}, plan: {}, reglages: null,
+  v: 1, profil: null, poids: [], journal: [], eau: {}, seances: {}, favoris: [], masques: [], mesAliments: [], recettes: [], menus: {}, plan: {}, reglages: null,
   courses: { plats: [], libres: [], pris: {} }, cuisson: null, vu: {},
 }
 
@@ -52,6 +53,9 @@ export function valider(x: unknown): State | null {
   const date = (d: unknown) => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d)
   const vals = (v: unknown) => Array.isArray(v) && v.length === 5 && v.every((n) => typeof n === 'number' && Number.isFinite(n))
   const chaines = (l: unknown) => (Array.isArray(l) ? l.filter((e): e is string => typeof e === 'string') : [])
+  // les plats prévus et la recette en cours peuvent être des recettes ajoutées : on les inscrit d'abord
+  const recettes = tab<Perso>(s.recettes, persoValide)
+  inscrire(recettes)
   const p = s.profil
   const profilOk = !!p && typeof p === 'object' && (p.sexe === 'h' || p.sexe === 'f') && p.age > 0 && p.taille > 0 && date(p.ageLe) && Array.isArray(p.creneaux) && Array.isArray(p.jours)
   return {
@@ -64,6 +68,7 @@ export function valider(x: unknown): State | null {
     favoris: chaines(s.favoris),
     masques: chaines(s.masques),
     mesAliments: tab<Food>(s.mesAliments, (f) => typeof f.id === 'string' && typeof f.n === 'string' && vals(f.v) && Array.isArray(f.u)),
+    recettes,
     menus: obj(s.menus),
     plan: Object.fromEntries(Object.entries(obj<JourPrevu>(s.plan)).filter(([d, j]) => date(d) && j && typeof j === 'object').map(([d, j]) => [d, jourValide(j)])),
     reglages: reglagesValides(s.reglages),
@@ -111,7 +116,7 @@ export async function charger() {
 
 /** Supprime les photos qui ne sont plus rattachées à un repas. */
 async function menagePhotos() {
-  const utiles = new Set(state.value.journal.map((e) => e.photo).filter(Boolean))
+  const utiles = new Set([...state.value.journal, ...state.value.recettes].map((e) => e.photo).filter(Boolean))
   for (const k of await clesPhotos()) if (!utiles.has(k)) await supprimerPhoto(k)
 }
 
@@ -128,6 +133,7 @@ const seances = part('seances')
 const favoris = part('favoris')
 const masques = part('masques')
 const menus = part('menus')
+export const recettes = part('recettes')
 
 export const poidsTries = computed(() => trie(poids.value))
 export const poidsActuel = computed(() => poidsTries.value.at(-1)?.kg ?? 70)
@@ -186,7 +192,7 @@ export function contexte(slot: Slot, d = today.value, tirage = 0): Contexte | nu
 }
 
 /** Change quand les idées de plats peuvent changer, et seulement là. */
-export const cleIdees = computed(() => ({ a: [profil.value, poids.value, journal.value, seances.value, favoris.value, masques.value, plan.value] }))
+export const cleIdees = computed(() => ({ a: [profil.value, poids.value, journal.value, seances.value, favoris.value, masques.value, plan.value, recettes.value] }))
 
 export function suggestions(slot: Slot, tirage = 0, n = 8): Suggestion[] {
   const d = today.value
@@ -255,6 +261,23 @@ export const masquer = (r: string, oui: boolean) =>
 
 export const memoriserAliment = (f: Food) => set({ mesAliments: [f, ...state.value.mesAliments.filter((x) => x.id !== f.id)].slice(0, 300) })
 export const oublierAliment = (id: string) => set({ mesAliments: state.value.mesAliments.filter((x) => x.id !== id) })
+
+/** Ajoute une recette, ou remet celle qu'on vient de retirer. */
+export function ajouterRecette(p: Perso) {
+  const l = [p, ...state.value.recettes.filter((x) => x.r.id !== p.r.id)]
+  inscrire(l)
+  set({ recettes: l })
+}
+/** Retire une recette de partout, sauf du journal. Renvoie de quoi annuler. */
+export function retirerRecette(id: string): () => void {
+  const { recettes: l, plan: pl, menus: m, courses: c, favoris: f, cuisson: q } = state.value
+  const sans = <T extends Record<string, { r: string } | null | undefined>>(j: T) => Object.fromEntries(Object.entries(j).filter(([, e]) => e?.r !== id)) as T
+  const reste = l.filter((x) => x.r.id !== id)
+  const map = <T extends Record<string, { r: string } | null | undefined>>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).map(([d, j]) => [d, sans(j)]))
+  inscrire(reste)
+  set({ recettes: reste, plan: map(pl), menus: map(m), courses: { ...c, plats: c.plats.filter((e) => e.r !== id) }, favoris: f.filter((x) => x !== id), cuisson: q?.r === id ? null : q })
+  return () => { inscrire(l); set({ recettes: l, plan: pl, menus: m, courses: c, favoris: f, cuisson: q }) }
+}
 
 export const marquerVu = (k: string) => !state.value.vu[k] && set({ vu: { ...state.value.vu, [k]: true } })
 
@@ -420,12 +443,12 @@ export const finirCuisson = () => set({ cuisson: null })
 
 /* ---------- Sauvegarde ---------- */
 
-export const exporter = () => JSON.stringify({ app: 'assiette', le: new Date().toISOString(), etat: { ...state.value, journal: state.value.journal.map(({ photo: _, ...e }) => e) } })
+export const exporter = () => JSON.stringify({ app: 'assiette', le: new Date().toISOString(), etat: { ...state.value, journal: state.value.journal.map(({ photo: _, ...e }) => e), recettes: state.value.recettes.map(({ photo: _, ...e }) => e) } })
 
 export async function importer(texte: string): Promise<boolean> {
   try {
     const s = valider(JSON.parse(texte)?.etat)
-    if (!s?.profil) return false
+    if (!s?.profil) { inscrire(state.value.recettes); return false }
     state.value = s
     sale = true
     await flush()
@@ -439,6 +462,7 @@ export async function reinitialiser() {
   clearTimeout(minuteur)
   sale = false
   await toutEffacer()
+  inscrire([])
   state.value = VIDE
 }
 

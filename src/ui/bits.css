@@ -37,3 +37,4 @@
 
 .ligne-n, .ligne-s { display: block; }
 .ligne-n { overflow: hidden; text-overflow: ellipsis; }
+.assiette.ajoutee > img { inset: 9%; width: 82%; height: 82%; }

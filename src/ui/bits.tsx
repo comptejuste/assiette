@@ -2,6 +2,7 @@ import type { ComponentChildren, CSSProperties } from 'preact'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import type { Entry, Item, Vals } from '../lib/types'
 import { lirePhoto } from '../lib/db'
+import { estPerso, imagePerso } from '../lib/persos'
 import { kcal } from '../lib/qty'
 import { Icone } from './icons'
 import { calme } from './sheet'
@@ -22,11 +23,24 @@ function Img({ src, t, tot, alt = '' }: { src: string; t: number; tot?: boolean;
 /** Photo d'un plat, découpée au ras de l'assiette. Tant qu'elle charge : une assiette vide.
     La vignette est déjà dans le téléphone : elle s'affiche d'abord, et seule quand le réseau manque. */
 export function Assiette({ r, t, grande, style, classe, alt = '' }: { r: string; t: number; grande?: boolean; style?: CSSProperties; classe?: string; alt?: string }) {
+  if (estPerso(r)) return <Ajoutee r={r} t={t} style={style} classe={classe} alt={alt} />
   return (
     <span class={`assiette${classe ? ` ${classe}` : ''}`} data-r={r} style={{ width: t, height: t, ...style }}>
       <span class="porcelaine"><i /></span>
       <Img src={`plats/${r}-s.webp`} t={t} tot={grande} alt={alt} />
       {grande && <Img src={`plats/${r}.webp`} t={t} tot />}
+    </span>
+  )
+}
+
+/** Plat d'une recette ajoutée : l'image de la vidéo, posée au milieu de l'assiette. */
+function Ajoutee({ r, t, style, classe, alt }: { r: string; t: number; style?: CSSProperties; classe?: string; alt?: string }) {
+  const [url, setUrl] = useState<string>()
+  useEffect(() => { let mort = false; setUrl(undefined); void imagePerso(r).then((u) => { if (!mort) setUrl(u) }); return () => { mort = true } }, [r])
+  return (
+    <span class={`assiette ajoutee${classe ? ` ${classe}` : ''}`} data-r={r} style={{ width: t, height: t, ...style }}>
+      <span class="porcelaine"><i /></span>
+      {url ? <img src={url} width={t} height={t} alt={alt} draggable={false} /> : <span class="assiette-in"><Icone n="pot" t={t * 0.34} c="pale" /></span>}
     </span>
   )
 }

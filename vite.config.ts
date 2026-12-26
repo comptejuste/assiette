@@ -33,6 +33,7 @@ export default defineConfig({
           { src: './icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
           { src: './icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
+        share_target: { action: './', method: 'GET', params: { title: 'titre', text: 'texte', url: 'lien' } },
         shortcuts: [
           { name: 'Scanner un plat', short_name: 'Scanner', url: './?ouvrir=scan', icons: [{ src: './icons/icon-192.png', sizes: '192x192' }] },
           { name: 'Liste de courses', short_name: 'Courses', url: './?ouvrir=courses', icons: [{ src: './icons/icon-192.png', sizes: '192x192' }] },

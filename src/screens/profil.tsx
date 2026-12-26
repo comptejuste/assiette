@@ -110,7 +110,7 @@ export function Profil() {
         }} /></label>
         <Ligne avant={<Icone n="trash" t={22} />} n={<span style={{ color: 'var(--rouge)' }}>Tout effacer</span>} chev={false} on={() => ouvrir(() => <Effacer />)} />
       </div>
-      <p class="note">Tout reste sur ce téléphone : pas de compte, rien n’est envoyé, sauf la photo ou la phrase que tu fais analyser. Pense à exporter une sauvegarde avant de changer de téléphone.</p>
+      <p class="note">Tout reste sur ce téléphone : pas de compte, rien n’est envoyé, sauf la photo, la phrase ou le lien que tu fais analyser. Pense à exporter une sauvegarde avant de changer de téléphone.</p>
 
       <p class="note" style={{ paddingTop: 26, paddingBottom: 10 }}>
         Les photos à analyser passent par Claude, l’IA d’Anthropic, et l’app n’en garde une copie que dans ton journal. Valeurs nutritionnelles : USDA FoodData Central. Produits scannés : <a href="https://fr.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, sous licence ODbL. Les photos des plats sont des images de synthèse. Cette app donne des repères, elle ne remplace pas un avis médical.

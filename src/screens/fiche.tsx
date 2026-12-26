@@ -1,16 +1,17 @@
 import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
-import type { Slot } from '../lib/types'
+import type { Recipe, Slot, Tag } from '../lib/types'
 import { SLOTS } from '../lib/nutrition'
-import { ajuster, AU_SLOT, dose, MAX_X, MIN_X, NOM_SLOT, PRIX, RECIPE } from '../lib/recipes'
-import { FOOD } from '../lib/foods'
+import { ajuster, AU_SLOT, dose, etiquettes, MAX_X, MIN_X, NOM_SLOT, PRIX, RECIPE } from '../lib/recipes'
+import { EVITER, FOOD } from '../lib/foods'
 import { addDays } from '../lib/dates'
 import { duree, kcal, quantite } from '../lib/qty'
-import { ajouterPlat, basculerFavori, cuisson, estFavori, fixerPlat, gens, kcalPour, masquer, plan, profil, retirer, slotCourant, state, today, versCourses } from '../lib/store'
+import { ajouterPlat, basculerFavori, cuisson, estFavori, fixerPlat, gens, kcalPour, masquer, plan, profil, retirer, retirerRecette, slotCourant, state, today, versCourses } from '../lib/store'
 import { anime, calme, Feuille, useDialogue, VueCtx } from '../ui/sheet'
 import { dire, fermer, fermerTout, onglet, oter, ouvrir, tic } from '../ui/nav'
 import { Assiette, Compte, Ligne, Pas, Segments, TroisMacros } from '../ui/bits'
 import { Icone } from '../ui/icons'
 import { FOND, useTeinte } from '../ui/teinte'
+import { perso } from '../lib/persos'
 import { choisirPlat, leRepas } from './choix'
 import { ouvrirCuisine } from './cuisine'
 import { allerCourses } from './jour'
@@ -27,8 +28,9 @@ export function ouvrirPlat(r: string, o: { x?: number; slot?: Slot; de?: HTMLEle
   ouvrir(() => <Fiche r={r} x0={o.x} slot0={o.slot} de={de} d={o.d} change={o.change} />)
 }
 
-function Fiche({ r, x0, slot0, de, d, change }: { r: string; x0?: number; slot0?: Slot; de: HTMLElement | null; d?: string; change?: boolean }) {
+export function Fiche({ r, x0, slot0, de, d, change }: { r: string; x0?: number; slot0?: Slot; de: HTMLElement | null; d?: string; change?: boolean }) {
   const rec = RECIPE[r]!
+  const mien = perso(r)
   const vue = useContext(VueCtx)
   const f = useRef<HTMLDivElement>(null)
   const photo = useRef<HTMLDivElement>(null)
@@ -43,7 +45,7 @@ function Fiche({ r, x0, slot0, de, d, change }: { r: string; x0?: number; slot0?
   const demain = prevu && slot === 'soir' && plan.value[addDays(jour, 1)]?.midi?.r === r
   // une portion changée ici vaut aussi pour la semaine, et donc pour les courses
   const setX = (n: number) => { setX_(n); if (prevu) fixerPlat(jour, slot, { r, x: n }) }
-  const [couverts, setCouverts] = useState(() => (prevu ? gens.value * (demain ? 2 : 1) : 1))
+  const [couverts, setCouverts] = useState(() => (prevu ? gens.value * (demain ? 2 : 1) : mien?.n ?? 1))
   const [volet, setVolet] = useState<'i' | 'e'>('i')
   const ds = dose(rec, x)
   const taille = Math.min(340, innerWidth * 0.82)
@@ -139,6 +141,7 @@ function Fiche({ r, x0, slot0, de, d, change }: { r: string; x0?: number; slot0?
             {rec.k?.includes('batch') && <span>Se prépare à l’avance</span>}
             {rec.k?.includes('repos') && <span>Repos au frigo</span>}
           </p>
+          {mien?.url && <p class="centre" style={{ marginTop: 6 }}><a class="lien source" href={mien.url} target="_blank" rel="noopener noreferrer">{mien.ou === 'site' ? 'Voir la page' : 'Voir la vidéo'}{mien.auteur && ` de ${mien.auteur}`}</a></p>}
         </div>
         <div class="g large bloc" style={{ marginTop: 26 }} data-e>
           <div class="carte">
@@ -150,6 +153,11 @@ function Fiche({ r, x0, slot0, de, d, change }: { r: string; x0?: number; slot0?
             <TroisMacros v={ds.v} />
           </div>
         </div>
+        {mien && (
+          <p class="g large note" style={{ paddingTop: 12 }} data-e>
+            {mien.partielle ? 'La recette d’origine était incomplète, je l’ai complétée. ' : ''}{mien.note ? `${mien.note.replace(/[.\s]*$/, '')}. ` : ''}Quantités et calories estimées par une IA. {avertir(rec, p.evite)}
+          </p>
+        )}
         <div class="g large" style={{ marginTop: 26 }} data-e>
           <Segments nom="Recette" v={volet} on={setVolet} l={[{ v: 'i', n: 'Ingrédients' }, { v: 'e', n: 'Préparation' }]} />
           {volet === 'i' ? (
@@ -183,6 +191,12 @@ function Fiche({ r, x0, slot0, de, d, change }: { r: string; x0?: number; slot0?
   )
 }
 
+/** Une recette ajoutée peut contenir ce que la personne évite. */
+const avertir = (r: Recipe, evite: Tag[]) => {
+  const l = EVITER.filter((e) => evite.includes(e.t) && etiquettes(r).has(e.t)).map((e) => e.n.toLowerCase())
+  return l.length ? <b class="fort">Attention, contient ce que tu évites : {l.join(', ')}.</b> : null
+}
+
 const phrase = (k: number, cible: number, slot: Slot) => {
   const e = (k - cible) / cible
   if (Math.abs(e) < 0.09) return `Portion calée sur ce qu’il te faut ${AU_SLOT[slot]}.`
@@ -207,6 +221,7 @@ function Options({ r, x }: { r: string; x: number }) {
         <Ligne avant={<Icone n="basket" />} n="Ajouter à ma liste de courses" chev={false} on={() => { versCourses(r, x); tic(); fermer(); dire('Ingrédients ajoutés aux courses', { n: 'Voir', f: allerCourses }) }} />
         <Ligne avant={<Icone n="eyeSlash" />} n={cache ? 'Me le proposer à nouveau' : 'Ne plus me le proposer'} chev={false}
           on={() => { masquer(r, !cache); fermer(cache ? 1 : 2); dire(cache ? 'Il reviendra dans tes idées' : 'Tu ne le verras plus dans tes idées', cache ? undefined : { n: 'Annuler', f: () => masquer(r, false) }) }} />
+        {perso(r) && <Ligne avant={<Icone n="trash" />} n="Supprimer cette recette" chev={false} on={() => { const annuler = retirerRecette(r); tic(); fermerTout(); dire('Recette supprimée', { n: 'Annuler', f: annuler }) }} />}
       </div>
     </Feuille>
   )

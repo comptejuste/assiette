@@ -83,7 +83,9 @@ const EPICES = new Set(['cannelle', 'paprika', 'cumin', 'curry', 'curcuma', 'gar
 const LIQUIDES = new Set(['lait', 'boisson-soja', 'boisson-amande', 'boisson-avoine', 'lait-coco'])
 
 /** Cale les grammes d'un ingrédient sur une quantité réaliste. */
-export function snap(id: string, grams: number): number {
+export function snap(id: string, grams: number, exact = false): number {
+  // un œuf pour six parts fait un sixième d'œuf : l'arrondir fausserait tout
+  if (exact) return grams < 10 ? Math.max(0.5, Math.round(grams * 2) / 2) : Math.round(grams)
   const p = PIECES[id]
   if (p?.[4]) return Math.max(p[3], Math.round(grams / p[2] / p[3]) * p[3]) * p[2]
   if (grams < 12) return Math.max(1, Math.round(grams))
@@ -97,6 +99,11 @@ export interface Qty { main: string; sub?: string }
 export function quantite(f: Food, grams: number): Qty {
   const g = `${nf(grams)} g`
   const p = PIECES[f.id]
+  const demi = p?.[4] ? Math.max(0.5, Math.round((grams / p[2]) * 2) / 2) : 0
+  if (p && demi && Math.abs(demi * p[2] - grams) > grams * 0.02 && grams % (p[2] * p[3])) {
+    // quantité d'une recette ajoutée, qui ne tombe pas sur une pièce entière
+    return Math.abs(demi * p[2] - grams) < grams * 0.2 ? { main: `${fraction(demi)} ${demi >= 2 ? p[1] : p[0]}`, sub: g } : { main: g }
+  }
   if (p) {
     const n = Math.max(p[3], Math.round(grams / p[2] / p[3]) * p[3])
     return { main: `${fraction(n)} ${n >= 2 ? p[1] : p[0]}`, sub: g }

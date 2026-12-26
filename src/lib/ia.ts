@@ -1,13 +1,14 @@
-import type { Item, Vals } from './types'
+import type { Item, Perso, Vals } from './types'
+import type { RecetteLue } from '../../netlify/lib/recette'
 import { base64 } from './image'
 import { delai } from './reseau'
 
 export type Confiance = 'bonne' | 'moyenne' | 'faible'
 export interface Analyse { nom: string; items: Item[]; confiance: Confiance; remarque: string }
 
-export type Motif = 'reseau' | 'quota' | 'trop' | 'vide' | 'refus' | 'panne'
+export type Motif = 'reseau' | 'quota' | 'trop' | 'vide' | 'refus' | 'panne' | 'lien' | 'muet' | 'ferme'
 export class Echec extends Error {
-  constructor(public motif: Motif) { super(motif) }
+  constructor(public motif: Motif, public titre = '') { super(motif) }
 }
 
 export const MESSAGE: Record<Motif, { t: string; d: string }> = {
@@ -17,6 +18,9 @@ export const MESSAGE: Record<Motif, { t: string; d: string }> = {
   vide: { t: 'Rien à manger là-dedans', d: 'Je ne vois pas de plat sur cette photo. Reprends-la d’un peu plus haut, avec de la lumière.' },
   refus: { t: 'Analyse impossible', d: 'Cette photo n’a pas pu être analysée. Essaie avec une autre, ou décris ton plat à l’écrit.' },
   panne: { t: 'L’analyse n’a pas abouti', d: 'Le service ne répond pas correctement. Réessaie dans un instant.' },
+  lien: { t: 'Lien non reconnu', d: 'Vérifie que tu as copié le lien en entier.' },
+  muet: { t: 'Pas de recette écrite ici', d: 'Colle la recette ou envoie une capture d’écran.' },
+  ferme: { t: 'Page impossible à lire', d: 'Colle la recette ou envoie une capture d’écran.' },
 }
 
 /** L'IA tourne chez Netlify, l'app est sur GitHub Pages. Sur l'ordinateur, tout est au même endroit. */
@@ -30,6 +34,7 @@ export const ENNUI: Record<Motif, string> = {
   vide: 'Je n’ai pas compris. Tourne ta question autrement.',
   refus: 'Je ne peux pas répondre à ça. Tourne ta question autrement.',
   panne: 'Le service ne répond pas. Réessaie dans un instant.',
+  lien: 'Lien non reconnu.', muet: 'Pas de recette ici.', ferme: 'Page impossible à lire.',
 }
 
 async function appel<T>(corps: object, signal?: AbortSignal, ou = '/api/analyse'): Promise<T> {
@@ -50,7 +55,7 @@ async function appel<T>(corps: object, signal?: AbortSignal, ou = '/api/analyse'
     throw new Echec(c?.code === 'quota' ? 'quota' : 'trop')
   }
   const j = await r.json().catch(() => null)
-  if (!r.ok || !j) throw new Echec(j?.code in MESSAGE ? j.code : 'panne')
+  if (!r.ok || !j) throw new Echec(j?.code in MESSAGE ? j.code : 'panne', typeof j?.titre === 'string' ? j.titre : '')
   return j as T
 }
 
@@ -66,5 +71,9 @@ export const analyserTexte = async (texte: string, signal?: AbortSignal) => lire
 export const lireFrigo = async (photo: Blob, signal?: AbortSignal) =>
   (await appel<{ ids: string[] }>({ mode: 'frigo', image: await base64(photo) }, signal)).ids
 
-export const demander = async (corps: { r: string; x: number; n: number; e: number; evite: string[]; q: string; h: { q: string; r: string }[] }, signal?: AbortSignal) =>
+export type Importee = RecetteLue & { source: { ou: Perso['ou']; url: string; auteur: string } | null; image?: string }
+export const lireRecette = async (d: { url?: string; texte?: string; photo?: Blob; deviner?: boolean }, signal?: AbortSignal) =>
+  appel<Importee>({ url: d.url, texte: d.texte, deviner: d.deviner, image: d.photo && (await base64(d.photo)) }, signal, '/api/recette')
+
+export const demander = async (corps: { r: string; perso?: { n: string; i: [string, number][]; e: string[] }; x: number; n: number; e: number; evite: string[]; q: string; h: { q: string; r: string }[] }, signal?: AbortSignal) =>
   (await appel<{ r: string }>(corps, signal, '/api/question')).r

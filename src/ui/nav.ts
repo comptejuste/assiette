@@ -88,7 +88,7 @@ let bascule: HTMLLabelElement | null = null
 /** Petit « tic » : vibration sur Android, interrupteur caché sur iPhone (iOS 18 et plus). */
 export function tic() {
   try {
-    if (navigator.vibrate) { navigator.vibrate(8); return }
+    if (navigator.vibrate) { if (navigator.userActivation?.hasBeenActive !== false) navigator.vibrate(8); return }
     if (!bascule) {
       bascule = document.createElement('label')
       bascule.setAttribute('aria-hidden', 'true')

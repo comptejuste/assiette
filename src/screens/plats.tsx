@@ -14,6 +14,8 @@ import { Assiette, Segments } from '../ui/bits'
 import { Icone } from '../ui/icons'
 import { manger, ouvrirPlat } from './fiche'
 import { ouvrirAutre } from './saisie'
+import { ouvrirImport } from './importer'
+import { estPerso } from '../lib/persos'
 import { ouvrirJournee } from './journee'
 import { Placard } from './placard'
 import { Avatar } from './profil'
@@ -68,6 +70,10 @@ export function Plats() {
       <div class="g large" style={{ marginTop: 12 }}>
         <button class="menu-jour touche rang" onClick={() => ouvrir(() => <Placard />)}>
           <span class="pousse"><span class="t3" style={{ display: 'block' }}>Avec ce que tu as</span><span class="s gris">Dis ce qu’il y a dans ton frigo, ou prends-le en photo.</span></span>
+          <Icone n="caretRight" t={14} c="pale" />
+        </button>
+        <button class="menu-jour touche rang" style={{ marginTop: 12 }} onClick={() => ouvrirImport()}>
+          <span class="pousse"><span class="t3" style={{ display: 'block' }}>Ajouter une recette vue en ligne</span><span class="s gris">Colle un lien Instagram, TikTok ou YouTube.</span></span>
           <Icone n="caretRight" t={14} c="pale" />
         </button>
       </div>
@@ -198,6 +204,7 @@ interface Rayon { id: string; n: string; f: (r: Recipe) => boolean; tri?: (a: Re
 const prot = (r: Recipe) => { const v = dose(r).v; return (v[1] * 4) / v[0] }
 
 const RAYONS: Rayon[] = [
+  { id: 'perso', n: 'Tes recettes', f: (r) => estPerso(r.id) },
   { id: 'fav', n: 'Tes favoris', f: (r) => estFavori(r.id) },
   { id: 'vite', n: 'Prêts en 10 minutes', f: (r) => r.t <= 10 && !r.s.includes('collation') },
   { id: 'prot', n: 'Les plus protéinés', f: (r) => dose(r).v[1] >= 30, tri: (a, b) => prot(b) - prot(a) },
@@ -208,7 +215,8 @@ const RAYONS: Rayon[] = [
   { id: 'batch', n: 'À préparer d’avance', f: (r) => !!r.k?.includes('batch') },
 ]
 
-const visibles = () => RECIPES.filter((r) => convient(r, profil.value!.evite) && !state.value.masques.includes(r.id))
+const visibles = () => // une recette qu'on a ajoutée soi-même se retrouve toujours
+RECIPES.filter((r) => (estPerso(r.id) || convient(r, profil.value!.evite)) && !state.value.masques.includes(r.id))
 
 function Rayons({ slot }: { slot: Slot }) {
   const j = today.value
@@ -217,13 +225,13 @@ function Rayons({ slot }: { slot: Slot }) {
   const seance = seanceLe(j)
   const l = useMemo(() => {
     const base = visibles()
-    const ordre = seance ? (slot === avant ? ['fav', 'avant', 'vite', 'prot', 'eco', 'vege', 'batch'] : ['fav', 'apres', 'vite', 'prot', 'eco', 'vege', 'batch']) : ['fav', 'vite', 'prot', 'eco', 'vege', 'batch']
+    const ordre = seance ? (slot === avant ? ['perso', 'fav', 'avant', 'vite', 'prot', 'eco', 'vege', 'batch'] : ['perso', 'fav', 'apres', 'vite', 'prot', 'eco', 'vege', 'batch']) : ['perso', 'fav', 'vite', 'prot', 'eco', 'vege', 'batch']
     return ordre.map((id) => {
       const x = RAYONS.find((y) => y.id === id)!
       const r = base.filter(x.f)
       return { ...x, r: x.tri ? r.sort(x.tri) : r.sort((a, b) => alea(j + id + a.id) - alea(j + id + b.id)) }
-    }).filter((x) => x.r.length >= (x.id === 'fav' ? 1 : 3))
-  }, [slot, j, seance, state.value.favoris, state.value.masques, p])
+    }).filter((x) => x.r.length >= (x.id === 'fav' || x.id === 'perso' ? 1 : 3))
+  }, [slot, j, seance, state.value.favoris, state.value.masques, state.value.recettes, p])
   return (
     <>
       {l.map((x) => (
@@ -260,7 +268,7 @@ function Vertical({ r, slot }: { r: Recipe; slot: Slot }) {
 /* ---------- Tous les plats ---------- */
 
 type Filtre = { id: string; n: string; f: (r: Recipe) => boolean }
-const FILTRES: Filtre[] = RAYONS.map((r) => ({ id: r.id, n: { fav: 'Favoris', vite: '10 min', prot: 'Protéinés', avant: 'Avant séance', apres: 'Après séance', eco: 'Petit budget', vege: 'Sans viande', batch: 'À l’avance' }[r.id]!, f: r.f }))
+const FILTRES: Filtre[] = RAYONS.map((r) => ({ id: r.id, n: { perso: 'Tes recettes', fav: 'Favoris', vite: '10 min', prot: 'Protéinés', avant: 'Avant séance', apres: 'Après séance', eco: 'Petit budget', vege: 'Sans viande', batch: 'À l’avance' }[r.id]!, f: r.f }))
 
 function Tous({ slot, rayon }: { slot: Slot; rayon?: string }) {
   const [q, setQ] = useState('')
@@ -272,7 +280,7 @@ function Tous({ slot, rayon }: { slot: Slot; rayon?: string }) {
       .filter((r) => (s === 'tous' || r.s.includes(s)) && (!x || x.f(r)))
       .sort((a, b) => (x?.id === 'prot' ? prot(b) - prot(a) : a.n.localeCompare(b.n, 'fr')))
     return chercherPlats(q, base)
-  }, [q, f, s, state.value.favoris, state.value.masques])
+  }, [q, f, s, state.value.favoris, state.value.masques, state.value.recettes])
   return (
     <Feuille titre="Tous les plats" haute tete={
       <div style={{ flex: 'none', paddingBottom: 10 }}>
@@ -285,7 +293,7 @@ function Tous({ slot, rayon }: { slot: Slot; rayon?: string }) {
         </div>
       </div>
     }>
-      {l.length === 0 && <p class="vide-etat gris equi">{f === 'fav' && !q ? 'Touche le cœur d’un plat pour le retrouver ici.' : 'Rien ne correspond. Essaie un autre mot ou retire un filtre.'}</p>}
+      {l.length === 0 && <p class="vide-etat gris equi">{f === 'fav' && !q ? 'Touche le cœur d’un plat pour le retrouver ici.' : f === 'perso' && !q ? 'Les recettes que tu ajoutes avec un lien arrivent ici.' : 'Rien ne correspond. Essaie un autre mot ou retire un filtre.'}</p>}
       <ul>
         {l.map((r) => {
           const { s: x, d } = portion(r, slot)

@@ -5,6 +5,7 @@ import { FOOD } from '../lib/foods'
 import { quantite } from '../lib/qty'
 import { chrono, decouperTout, type Bout } from '../lib/etapes'
 import { GLOSSAIRE } from '../lib/glossaire'
+import { estPerso } from '../lib/persos'
 import { demander, Echec, ENNUI } from '../lib/ia'
 import { ajouterPlat, cuisiner, cuisson, finirCuisson, majCuisson, profil, retirer, state } from '../lib/store'
 import { anime, Feuille, useDialogue, VueCtx } from '../ui/sheet'
@@ -223,7 +224,7 @@ function Questions({ e }: { e: number }) {
     tic(); setT(''); setEnnui(null); setEncours(q)
     arret.current = new AbortController()
     try {
-      const r = await demander({ r: c.r, x: c.x, n: c.n, e, evite: profil.value!.evite, q, h: c.questions.slice(-4) }, arret.current.signal)
+      const r = await demander({ r: c.r, ...(estPerso(c.r) && { perso: { n: RECIPE[c.r]!.n, e: RECIPE[c.r]!.e, i: dose(RECIPE[c.r]!, c.x).i.map(([id, g]): [string, number] => [nomIng(id), g]) } }), x: c.x, n: c.n, e, evite: profil.value!.evite, q, h: c.questions.slice(-4) }, arret.current.signal)
       const ici = cuisson.value
       if (ici?.r === c.r) majCuisson({ questions: [...ici.questions, { q, r }].slice(-20) })
     } catch (x) {

@@ -1,7 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { getStore } from '@netlify/blobs'
 
-export type Code = 'quota' | 'trop' | 'refus' | 'panne'
+export type Code = 'quota' | 'trop' | 'refus' | 'panne' | 'lien'
 export const repondre = (corps: object, status = 200) => Response.json(corps, { status, headers: { 'cache-control': 'no-store' } })
 export const echec = (code: Code, status: number) => repondre({ code }, status)
 const reglage = (nom: string, defaut: number) => {
@@ -29,7 +29,7 @@ export function memeSite(req: Request): boolean {
   }
 }
 
-const PLAFONDS = { scans: ['SCANS_PAR_MOIS', 'SCANS_PAR_JOUR'], questions: ['QUESTIONS_PAR_MOIS', 'QUESTIONS_PAR_JOUR'] } as const
+const PLAFONDS = { scans: ['SCANS_PAR_MOIS', 'SCANS_PAR_JOUR'], questions: ['QUESTIONS_PAR_MOIS', 'QUESTIONS_PAR_JOUR'], recettes: ['RECETTES_PAR_MOIS', 'RECETTES_PAR_JOUR'] } as const
 
 /** Plafonds du jour et du mois, tous appareils confondus. */
 export async function compter(quoi: keyof typeof PLAFONDS): Promise<boolean> {

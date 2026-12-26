@@ -1,4 +1,4 @@
-import type { Slot } from '../data/recipes'
+import type { Recipe, Slot } from '../data/recipes'
 export type { Slot, Recipe } from '../data/recipes'
 
 /** kcal, protéines, glucides, lipides, fibres */
@@ -80,6 +80,23 @@ export interface Entry {
   at: number
 }
 
+/** Recette venue d'un lien, d'un texte ou d'une capture d'écran. */
+export interface Perso {
+  r: Recipe
+  /** aliments qu'elle utilise et que l'app ne connaît pas */
+  f: Food[]
+  /** parts dans la recette d'origine */
+  n: number
+  url?: string
+  ou?: 'tiktok' | 'youtube' | 'instagram' | 'site'
+  auteur?: string
+  /** ce que l'IA a dû estimer */
+  note?: string
+  partielle?: boolean
+  /** clé de l'image */
+  photo?: string
+}
+
 export interface Weight { d: string; kg: number }
 
 /** Plats prévus un jour donné. null : repas pris ailleurs. */
@@ -143,6 +160,7 @@ export interface State {
   favoris: string[]
   masques: string[]
   mesAliments: Food[]
+  recettes: Perso[]
   /** menu du jour retenu */
   menus: Record<string, Partial<Record<Slot, { r: string; x: number }>>>
   /** semaine préparée, jour par jour */

@@ -86,16 +86,16 @@ const borne = (x: unknown, max: number) => {
   return Number.isFinite(n) ? Math.min(max, Math.max(0, n)) : 0
 }
 const dixieme = (x: number) => Math.round(x * 10) / 10
-const texte = (x: unknown, max: number) => {
+export const texte = (x: unknown, max: number) => {
   // eslint-disable-next-line no-control-regex
   const s = String(x ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim()
   return s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s
 }
-const majuscule = (s: string) => s.charAt(0).toLocaleUpperCase('fr') + s.slice(1)
+export const majuscule = (s: string) => s.charAt(0).toLocaleUpperCase('fr') + s.slice(1)
 
 interface Brut { nom: string; grammes: number; kcal: number; proteines: number; glucides: number; lipides: number; fibres: number }
 
-function valeurs(b: Brut): Valeurs {
+export function valeurs(b: Omit<Brut, 'nom' | 'grammes'>): Valeurs {
   let [p, g, l, f] = [borne(b.proteines, 100), borne(b.glucides, 100), borne(b.lipides, 100), borne(b.fibres, 50)]
   // 100 g d'aliment ne contiennent pas plus de 100 g de macros
   const somme = p + g + l
@@ -126,7 +126,7 @@ export const nettoyerFrigo = (l: readonly string[]) => [...new Set(l)].filter((i
 export type Demande = { mode: 'photo'; image: string; note: string } | { mode: 'texte'; texte: string } | { mode: 'frigo'; image: string }
 
 const JPEG = /^\/9j\/[A-Za-z0-9+/]+={0,2}$/
-const image = (x: unknown): x is string => typeof x === 'string' && x.length > 400 && x.length < 4_000_000 && JPEG.test(x)
+export const image = (x: unknown): x is string => typeof x === 'string' && x.length > 400 && x.length < 4_000_000 && JPEG.test(x)
 
 export function lireDemande(j: unknown): Demande | null {
   if (!j || typeof j !== 'object') return null

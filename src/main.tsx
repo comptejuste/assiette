@@ -21,6 +21,8 @@ import { effect } from '@preact/signals'
 import { ouvrirScan } from './screens/scan'
 import { allerCourses } from './screens/jour'
 import { profil, slotCourant, today } from './lib/store'
+import { estPerso } from './lib/persos'
+import { ouvrirImport } from './screens/importer'
 
 ecouterInstallation()
 brancherHistorique()
@@ -39,13 +41,17 @@ void charger()
 render(<App />, document.getElementById('app')!)
 
 // raccourcis de l'icône : /?ouvrir=scan, /?ouvrir=courses ou /?ouvrir=journal
-const cible = new URLSearchParams(location.search).get('ouvrir')
-if (cible) history.replaceState(history.state, '', location.pathname)
+const params = new URLSearchParams(location.search)
+const cible = params.get('ouvrir')
+// sur Android, « Partager » vers l'app depuis Instagram, TikTok ou YouTube
+const partage = ['lien', 'texte', 'titre'].map((k) => params.get(k)).filter(Boolean).join('\n')
+if (cible || partage) history.replaceState(history.state, '', location.pathname)
 const fini = effect(() => {
   if (!pret.value) return
   queueMicrotask(() => {
     fini()
     if (!profil.value) return
+    if (partage) return ouvrirImport(partage)
     if (cible === 'journal') onglet.value = 'journal'
     if (cible === 'courses') allerCourses()
     if (cible === 'scan') ouvrirScan({ d: today.value, s: slotCourant.value })
@@ -64,7 +70,7 @@ const maj = registerSW({
 function precharger() {
   const c = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection
   if (c?.saveData || /2g/.test(c?.effectiveType ?? '')) return
-  const l = RECIPES.map((r) => `plats/${r.id}.webp`)
+  const l = RECIPES.filter((r) => !estPerso(r.id)).map((r) => `plats/${r.id}.webp`)
   void caches.delete('plats-v1')
   const suite = async () => {
     let u = l.shift()

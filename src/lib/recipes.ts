@@ -19,7 +19,7 @@ export function dose(r: Recipe, x = 1): Dose {
   if (!d) {
     let v: Vals = ZERO
     const i = r.i.map(([id, g]): [string, number] => {
-      const q = snap(id, g * x)
+      const q = snap(id, g * x, r.id.startsWith('moi-'))
       v = add(v, mul(FOOD[id]!.v, q / 100))
       return [id, q]
     })

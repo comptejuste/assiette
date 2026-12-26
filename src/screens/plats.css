@@ -57,3 +57,4 @@
 .legende { animation: apparait 0.35s; }
 .autre { display: flex; justify-content: center; margin-top: 16px; }
 .autre + .bloc { margin-top: 20px; }
+.menu-jour.rang { display: flex; }

@@ -10,7 +10,9 @@ import { lireDemande, nettoyer, nettoyerFrigo } from '../netlify/lib/releve'
 import fonction from '../netlify/functions/analyse.mts'
 // @ts-expect-error même raison
 import question from '../netlify/functions/question.mts'
-import { lireQuestion, lisser } from '../netlify/lib/cuisine'
+// @ts-expect-error même raison
+import recette from '../netlify/functions/recette.mts'
+import { lireQuestion, lisser, preparer } from '../netlify/lib/cuisine'
 
 const IMAGE = `/9j/${'A'.repeat(600)}`
 const REPAS = {
@@ -226,5 +228,41 @@ describe('fonction question', () => {
     env.QUESTIONS_PAR_JOUR = '0'
     expect(await poser(Q)).toEqual({ s: 429, j: { code: 'quota' } })
     delete env.QUESTIONS_PAR_JOUR
+  })
+})
+
+describe('recettes ajoutées', () => {
+  const lire = async (corps: unknown, origine = 'https://assiette.test') => {
+    const r = await recette(new Request('https://assiette.test/api/recette', { method: 'POST', body: JSON.stringify(corps), headers: { origin: origine } }))
+    return { s: r.status, j: await r.json() }
+  }
+  const R = { etat: 'partielle', nom: 'riz sauté', description: 'Vite fait', portions: 2, minutes: 15, repas: ['soir'], budget: 1, astuce: '', remarque: 'Quantités estimées', etapes: ['Fais sauter le riz 5 minutes.'], ingredients: [{ id: 'riz', nom: 'Riz', grammes: 140 }], nouveaux: [] }
+
+  test('un texte collé devient une recette', async () => {
+    file = [{ texte: JSON.stringify(R) }]
+    const { s, j } = await lire({ texte: 'Riz sauté : riz, œufs, sauce soja, 10 minutes' })
+    expect(s).toBe(200)
+    expect(j).toMatchObject({ n: 'Riz sauté', portions: 2, partielle: true, source: null, i: [{ id: 'riz', q: 70 }] })
+    const c = recus[0].corps
+    expect(c.messages[0].content[0].text).toContain('Riz sauté')
+    expect(c.system).toContain('riz : Riz basmati cru')
+    for (const k of ['temperature', 'top_p', 'top_k', 'thinking', 'tools']) expect(c).not.toHaveProperty(k)
+  })
+  test('sans recette, l’app le sait et peut proposer autre chose', async () => {
+    file = [{ texte: JSON.stringify({ ...R, etat: 'absente' }) }]
+    expect(await lire({ texte: 'Trop bon ce resto à Lyon' })).toMatchObject({ s: 422, j: { code: 'ferme' } })
+  })
+  test('demandes refusées sans appel', async () => {
+    expect((await lire({ texte: 'x'.repeat(50) }, 'https://ailleurs.test')).s).toBe(403)
+    for (const x of [null, {}, { url: 'https://127.0.0.1/' }, { url: 'pas un lien' }, { image: 'zz' }]) expect((await lire(x)).s).toBe(400)
+    expect(recus).toHaveLength(0)
+  })
+  test('question sur une recette ajoutée', () => {
+    const d = lireQuestion({ r: 'moi-1', perso: { n: 'Riz sauté', i: [['Riz', 70]], e: ['Un.', 'Deux.'] }, x: 1, n: 2, e: 9, q: 'Et sans œuf ?' })!
+    expect(d.e).toBe(1)
+    const { system } = preparer(d)
+    expect(system).toContain('- Riz : 140 g')
+    expect(system).toContain('2. Deux.')
+    expect(lireQuestion({ r: 'moi-1', perso: { n: 'x' }, q: 'Et sans œuf ?' })).toBeNull()
   })
 })
