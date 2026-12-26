@@ -42,7 +42,7 @@ bouillon-poulet | bowl | The bowl holds a clear chicken broth with rice noodles,
 veloute-potiron | bowl | The bowl holds a smooth bright orange pumpkin soup with a halved soft-boiled egg, pumpkin seeds and a small swirl of cream.
 salade-lentilles | plate | The plate holds a salad of green lentils, diced purple beetroot, slices of goat cheese, walnuts and rocket leaves.
 gratin-chou-fleur | bowl | The bowl holds a golden baked cauliflower gratin with small pieces of ham and browned melted cheese on top.
-sardines-pdt | plate | The plate holds canned sardine fillets on sliced boiled potatoes, with cucumber and radish slices and a white yogurt chive sauce.
+sardines-pdt | plate | The plate holds a salad of sliced boiled potatoes topped with whole small silver grilled sardine fillets, cucumber and radish slices and a white yogurt chive sauce. No tin, no can, no metal.
 aubergine-quinoa | plate | The plate holds a roasted halved eggplant with scored flesh, drizzled with creamy tahini sauce, on quinoa with chickpeas, pomegranate seeds and parsley.
 tacos-boeuf | plate | The plate holds three small soft corn tortillas laid open, filled with spiced minced beef, black beans, tomato salsa, avocado and coriander.
 dinde-boulgour | plate | The plate holds sliced pan-seared turkey escalope with bulgur wheat and stewed zucchini, eggplant and red pepper in tomato sauce, with basil.
