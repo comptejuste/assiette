@@ -68,7 +68,7 @@ tartine-dinde | plate | The plate holds one slice of toasted wholemeal bread wit
 # Deuxième série : les 85 plats ajoutés pour arriver à 150
 porridge-poire | bowl | The bowl holds creamy oat porridge topped with diced ripe pear, dark chocolate shavings and chopped hazelnuts.
 porridge-coco | bowl | The bowl holds creamy white oat porridge topped with bright orange mango cubes and golden toasted shredded coconut.
-bircher-framboise | bowl | The bowl holds chocolate brown overnight oats topped with fresh whole red raspberries.
+bircher-framboise | bowl | The bowl holds a smooth thick creamy light brown cocoa yogurt porridge with a few soft rolled oat flakes, topped with fresh whole red raspberries. No nuts, no walnuts.
 crepes-sarrasin | plate | The plate holds two thin brown buckwheat crepes folded in quarters with a spoonful of white fresh cheese, banana slices and a drizzle of honey.
 croque-dinde | plate | The plate holds one golden toasted cheese and turkey sandwich cut diagonally in two triangles, melted cheese visible, with fresh tomato slices beside it.
 bagel-saumon | plate | The plate holds one open toasted bagel, both halves spread with cream cheese and topped with smoked salmon, cucumber slices, avocado and fresh dill.
