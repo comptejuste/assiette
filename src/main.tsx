@@ -65,10 +65,12 @@ function precharger() {
   const c = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection
   if (c?.saveData || /2g/.test(c?.effectiveType ?? '')) return
   const l = RECIPES.map((r) => `plats/${r.id}.webp`)
-  const suite = () => {
-    const u = l.shift()
+  void caches.delete('plats-v1')
+  const suite = async () => {
+    let u = l.shift()
+    while (u && (await caches.match(u))) u = l.shift()
     if (!u) return
-    fetch(u).then(() => setTimeout(suite, 250), () => undefined)
+    fetch(u).then(() => setTimeout(() => void suite(), 250), () => undefined)
   }
-  setTimeout(suite, 9000)
+  setTimeout(() => void suite(), 9000)
 }

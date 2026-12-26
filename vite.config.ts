@@ -48,8 +48,9 @@ export default defineConfig({
         runtimeCaching: [
           {
             urlPattern: ({ url, sameOrigin }) => sameOrigin && /\/plats\/.+\.webp$/.test(url.pathname),
-            handler: 'CacheFirst',
-            options: { cacheName: 'plats-v1', expiration: { maxEntries: 200 }, cacheableResponse: { statuses: [200] } },
+            // affiche la photo gardée, puis la rafraîchit : une photo refaite arrive sans rien vider
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'plats-v2', expiration: { maxEntries: 200 }, cacheableResponse: { statuses: [200] } },
           },
           {
             urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.endsWith('.wasm'),
