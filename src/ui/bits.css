@@ -1,0 +1,39 @@
+/* ---- Assiettes ---- */
+.assiette { position: relative; display: inline-block; flex: none; border-radius: 50%; }
+.assiette > img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; transition: opacity 0.35s; -webkit-user-drag: none; }
+.porcelaine { position: absolute; inset: 0; border-radius: 50%; background: var(--porcelaine); box-shadow: var(--ombre-petite); }
+.porcelaine i { position: absolute; inset: 17%; border-radius: 50%; background: var(--puits); box-shadow: inset 0 1px 3px rgb(20 22 34 / 0.09), 0 1px 0 rgb(255 255 255 / 0.5); }
+@media (prefers-color-scheme: dark) { .porcelaine i { box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.35), 0 1px 0 rgb(255 255 255 / 0.05); } }
+.assiette.xl .porcelaine { box-shadow: var(--ombre-assiette); }
+.assiette-in { position: absolute; inset: 0; display: grid; place-items: center; }
+
+.filet { position: absolute; inset: 0; rotate: -90deg; overflow: visible; }
+.filet circle { fill: none; stroke-linecap: round; }
+.filet-fond { stroke: var(--bleu-doux); }
+.filet-v { stroke: var(--bleu); transition: stroke-dasharray 0.9s var(--ios); }
+.filet-v2 { stroke: var(--sur-bleu); opacity: 0.85; transition: stroke-dasharray 0.9s var(--ios); }
+
+/* ---- Macros ---- */
+.trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.trois dt { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: var(--encre-2); }
+.trois dt i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.trois dd { font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
+.trois small { font-size: 14px; font-weight: 500; color: var(--encre-2); }
+
+/* ---- Réglette ---- */
+.reglette { position: relative; user-select: none; -webkit-user-select: none; }
+.nombre-l { display: flex; align-items: baseline; justify-content: center; gap: 6px; padding: 4px 0 10px; }
+.nombre { font-size: 68px; line-height: 1; font-weight: 600; letter-spacing: -0.03em; text-align: right; user-select: text; -webkit-user-select: text; }
+.regle { height: 84px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); }
+.regle::-webkit-scrollbar { display: none; }
+.regle-in { position: relative; height: 100%; padding-inline: 50%; }
+.traits { height: 40px; margin-left: -1px; background:
+  linear-gradient(90deg, var(--encre-2) 0 2px, transparent 2px) var(--d) 0 / 100px 34px repeat-x,
+  linear-gradient(90deg, var(--encre-3) 0 1.5px, transparent 1.5px) var(--d) 0 / 50px 25px repeat-x,
+  linear-gradient(90deg, var(--creux-2) 0 1.5px, transparent 1.5px) 0 0 / 10px 18px repeat-x; }
+.grads { position: relative; }
+.grads span { position: absolute; top: 6px; translate: -50% 0; font: 500 13px/18px var(--chiffres); color: var(--encre-2); }
+.curseur { position: absolute; left: 50%; bottom: 40px; width: 4px; height: 50px; margin-left: -2px; border-radius: 2px; background: var(--bleu); pointer-events: none; }
+
+.ligne-n, .ligne-s { display: block; }
+.ligne-n { overflow: hidden; text-overflow: ellipsis; }

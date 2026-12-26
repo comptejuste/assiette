@@ -1,0 +1,53 @@
+/* ---- La semaine en sept assiettes ---- */
+.bande { position: sticky; z-index: 6; top: calc(var(--haut) + 2px); margin-top: 14px; isolation: isolate; }
+.bande::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: calc(-2px - var(--haut)); bottom: -16px; background: linear-gradient(to top, transparent, var(--bg) 18px); opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+.bande[data-colle]::before { opacity: 1; }
+.bande-in { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 4px 12px 10px; }
+.bande-in::-webkit-scrollbar { display: none; }
+.bande-in > * { flex: 1 0 calc(100% / 7); display: grid; justify-items: center; gap: 6px; padding: 2px 0; }
+.jl { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; line-height: 1; font-weight: 600; color: var(--encre-2); transition: background 0.25s, color 0.25s; }
+.bande-in > [aria-current='true'] .jl { background: var(--encre); color: var(--bg); }
+.bande-in .assiette { transition: transform 0.4s var(--ios); }
+.bande-in > [aria-current='false'] .assiette { transform: scale(0.88); }
+.pose { display: grid; animation: pose 0.55s var(--ios) both; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes pose { from { opacity: 0; transform: translateY(-14px) scale(1.18); } }
+.bande + .large { margin-top: 16px; }
+
+.jour-s { margin-bottom: 26px; scroll-margin-top: calc(var(--haut) + 104px); }
+.jour-tete { width: 100%; gap: 8px; min-height: 44px; margin-bottom: 4px; }
+.jour-tete:active, .rayon-tete:active { opacity: 0.6; }
+.jour-s h2, .rayon-l h2 { font: inherit; }
+.jour-s .ligne { min-height: 74px; }
+.jour-s .ligne + .ligne::before { left: 84px; }
+.jour-s .ligne-s { line-height: 1.35; }
+
+.reglage .t3 { margin: 24px 0 10px; }
+.reglage .t3:first-child { margin-top: 0; }
+.rouge { color: var(--rouge); }
+
+/* ---- Choisir un plat ---- */
+.grille-plats { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 14px; padding-top: 6px; }
+.grille-plats button { width: 100%; display: grid; justify-items: center; text-align: center; }
+.grille-plats .t3 { margin-top: 12px; font-size: 15px; line-height: 1.25; text-wrap: balance; }
+.grille-plats .xs { margin-top: 2px; }
+
+/* ---- La liste ---- */
+.courses { margin-top: 18px; }
+.courses > .barre { margin: 14px 0 18px; }
+.champ.surface { background: var(--surface); }
+.champ .btn.petit { flex: none; min-height: 36px; margin-right: -2px; }
+.rayon-l { margin-top: 24px; }
+.rayon-l > .t2 { margin-bottom: 10px; }
+.rayon-tete { width: 100%; min-height: 44px; margin-bottom: 4px; gap: 10px; }
+.tourne-chev { display: grid; transition: transform 0.35s var(--ios); }
+.tourne-chev.ouvert { transform: rotate(90deg); }
+.pli { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.42s var(--ios), opacity 0.3s; }
+.pli[data-plie] { grid-template-rows: 0fr; opacity: 0; }
+.pli > .liste { min-height: 0; }
+.art { min-height: 60px; }
+.art + .art::before, .glisse + .art::before { left: 53px; }
+.art .ligne-n, .art .val { transition: color 0.2s; }
+.art[aria-checked='true'] .ligne-n { color: var(--encre-2); text-decoration: line-through; text-decoration-color: var(--encre-3); }
+.une { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.glisse > .art { min-height: 60px; }
+.glisse + .glisse > .art::before { left: 53px; }

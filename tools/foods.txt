@@ -1,0 +1,474 @@
+# id | nom | source | catégorie | étiquettes | portions | alias de recherche
+# source : usda:<fdc_id> (USDA SR Legacy, domaine public) ou val:kcal,prot,gluc,lip,fibres pour 100 g (valeurs d'étiquette courantes en France)
+# catégories : fecu, leg, fruit, prot, lait, gras, sucre, plat, sauce, boisson, epice
+# étiquettes : viande porc poisson mer lait gluten oeuf noix arachide soja sesame
+# portions : libellé=grammes ; la première est celle proposée par défaut
+
+## Féculents crus
+riz | Riz basmati cru | usda:169756 | fecu | | portion=70 | riz blanc sec
+riz-complet | Riz complet cru | usda:169703 | fecu | | portion=70 | riz brun
+riz-rond | Riz rond cru | usda:168931 | fecu | | portion=70 | arborio risotto riz a dessert
+orge | Orge perlé cru | usda:170284 | fecu | gluten | portion=70 |
+epeautre | Épeautre cru | usda:169745 | fecu | gluten | portion=70 | petit epeautre
+sarrasin | Sarrasin décortiqué sec | usda:170685 | fecu | | portion=60 | kasha ble noir
+millet | Millet cru | usda:169702 | fecu | | portion=60 |
+pates | Pâtes sèches | usda:168927 | fecu | gluten | portion=80 | spaghetti penne coquillettes tagliatelles macaroni
+pates-completes | Pâtes complètes sèches | usda:169738 | fecu | gluten | portion=80 | spaghetti complets
+feuilles-lasagnes | Feuilles de lasagnes sèches | usda:168927 | fecu | gluten | feuille=18 | pates a lasagne
+semoule | Semoule de couscous sèche | usda:169699 | fecu | gluten | portion=70 | couscous graine
+semoule-fine | Semoule fine de blé | usda:168933 | fecu | gluten | portion=45 | semoule au lait gateau de semoule
+boulgour | Boulgour sec | usda:170688 | fecu | gluten | portion=70 | ble concasse
+quinoa | Quinoa cru | usda:168874 | fecu | | portion=60 |
+nouilles-oeufs | Nouilles aux œufs sèches | usda:169755 | fecu | gluten oeuf | portion=70 | noodles nouilles chinoises
+nouilles-riz | Nouilles de riz sèches | usda:169742 | fecu | | portion=60 | vermicelles pho pad thai
+soba | Nouilles soba sèches | usda:168906 | fecu | gluten | portion=70 | sarrasin japonais
+pdt | Pomme de terre crue | usda:170026 | fecu | | pomme de terre=130 | patate
+patate-douce | Patate douce crue | usda:168482 | fecu | | patate douce=250 |
+avoine | Flocons d'avoine | usda:173904 | fecu | gluten | c. à soupe=10;portion=50 | porridge oats muesli
+farine | Farine de blé | usda:169761 | fecu | gluten | c. à soupe=8 |
+farine-sarrasin | Farine de sarrasin | usda:170687 | fecu | | portion=60 | ble noir galette
+farine-complete | Farine complète | usda:168893 | fecu | gluten | c. à soupe=8 |
+polenta | Polenta sèche | usda:169750 | fecu | | portion=60 | semoule de mais
+maizena | Fécule de maïs | usda:169698 | fecu | | c. à café=3 | maizena amidon
+chapelure | Chapelure | usda:174928 | fecu | gluten | c. à soupe=8 | panure
+pate-pizza | Pâte à pizza | val:268,7.6,49.5,3.8,2.4 | fecu | gluten | portion=130 | pizza maison
+
+## Féculents prêts à manger
+riz-cuit | Riz blanc cuit | usda:169757 | fecu | | portion=180;c. à soupe=20 | riz basmati nature
+riz-complet-cuit | Riz complet cuit | usda:169704 | fecu | | portion=180 | riz brun
+pates-cuites | Pâtes cuites | usda:168928 | fecu | gluten | assiette=220 | spaghetti penne coquillettes nouilles tagliatelles
+pates-completes-cuites | Pâtes complètes cuites | usda:168910 | fecu | gluten | assiette=220 |
+semoule-cuite | Semoule cuite | usda:169700 | fecu | gluten | portion=180 | couscous graine
+boulgour-cuit | Boulgour cuit | usda:170287 | fecu | gluten | portion=180 |
+quinoa-cuit | Quinoa cuit | usda:168917 | fecu | | portion=180 |
+pdt-vapeur | Pommes de terre vapeur | usda:170438 | fecu | | portion=200;pomme de terre=130 | patates bouillies pdt
+pdt-four | Pomme de terre au four | usda:170033 | fecu | | pomme de terre=170 | patate roties
+patate-douce-cuite | Patate douce cuite | usda:168484 | fecu | | portion=200 |
+puree | Purée de pommes de terre | val:98,2,14,3.7,1.6 | fecu | lait | portion=200 | mousseline
+frites | Frites | usda:170698 | fecu | | portion=150;grande portion=220 | french fries friture
+potatoes | Potatoes au four | val:165,2.8,24,6,2.8 | fecu | | portion=170 | wedges
+gnocchi | Gnocchi à poêler | val:170,4,34.5,1.2,2 | fecu | gluten | portion=180 |
+ravioles | Pâtes farcies ricotta-épinards | val:245,10,35,6.8,2.5 | fecu | gluten lait oeuf | portion=150 | raviolis tortellini
+pain-complet | Pain complet | usda:172688 | fecu | gluten | tranche=40 | tartine toast
+baguette | Baguette | usda:172675 | fecu | gluten | quart de baguette=60;tranche=15;demi-baguette=125 | pain blanc tradition
+pain-seigle | Pain de seigle | usda:172684 | fecu | gluten | tranche=40 |
+bagel | Bagel | usda:175049 | fecu | gluten | bagel=90 | pain rond
+pain-mie | Pain de mie | val:268,8,48.5,4.1,3.2 | fecu | gluten | tranche=30 | toast sandwich
+pain-mie-complet | Pain de mie complet | val:248,9.8,41,3.9,6.6 | fecu | gluten | tranche=35 | toast sandwich
+pain-burger | Pain à burger | usda:172796 | fecu | gluten | pain=65 | bun
+pita | Pain pita | usda:174915 | fecu | gluten | pita=60 | pain libanais
+pita-complete | Pain pita complet | usda:174916 | fecu | gluten | pita=64 | pain libanais
+tortilla | Tortilla de blé | usda:175037 | fecu | gluten | tortilla=60 | wrap galette fajita
+tortilla-complete | Tortilla de blé complète | usda:174081 | fecu | gluten | tortilla=60 | wrap galette
+tortilla-petite | Petite tortilla de blé | usda:175037 | fecu | gluten | tortilla=40 | fajita quesadilla
+tortilla-mais | Tortilla de maïs | usda:175036 | fecu | | tortilla=25 | tacos mexicain
+biscotte | Biscotte | val:393,11.5,73,5.2,4.6 | fecu | gluten | biscotte=9 | heudebert
+galette-riz | Galette de riz soufflé | usda:167967 | fecu | | galette=8 | cracker
+cracker-seigle | Cracotte de seigle | val:334,9.8,62,1.6,15 | fecu | gluten | cracotte=11 | wasa cracker
+cornflakes | Corn flakes | val:378,7,84,0.9,3 | fecu | | bol=35 | cereales petit dejeuner
+cereales-choco | Céréales au chocolat | val:385,8,74,4.6,6.5 | fecu | gluten | bol=40 | chocapic cereales petit dejeuner
+muesli | Muesli | val:368,10,61,7,8.5 | fecu | gluten noix | bol=50 | cereales
+granola | Granola | usda:171646 | fecu | gluten noix | poignée=40 | cereales croustillant
+nouilles-instant | Nouilles instantanées (sèches) | usda:171177 | fecu | gluten | sachet=80 | ramen noodles
+
+## Légumineuses, tofu
+pois-chiches | Pois chiches en conserve | usda:173800 | prot | | portion=130 | houmous
+lentilles | Lentilles vertes sèches | usda:172420 | prot | | portion=70 |
+lentilles-cuites | Lentilles cuites | usda:172421 | prot | | portion=180 |
+lentilles-corail | Lentilles corail sèches | usda:174284 | prot | | portion=70 | dahl
+pois-casses | Pois cassés secs | usda:172428 | prot | | portion=75 | soupe de pois
+haricots-rouges | Haricots rouges en conserve | usda:174285 | prot | | portion=130 | chili kidney
+haricots-noirs | Haricots noirs en conserve | usda:175237 | prot | | portion=130 | burrito
+haricots-blancs | Haricots blancs en conserve | usda:175204 | prot | | portion=130 | cannellini
+edamame | Edamame | usda:168411 | prot | soja | portion=100 | feves de soja
+houmous | Houmous | usda:174289 | prot | sesame | c. à soupe=20;portion=50 | hummus
+tofu | Tofu ferme | usda:172475 | prot | soja | portion=125 |
+tempeh | Tempeh | usda:174272 | prot | soja | portion=100 |
+falafel | Falafel | usda:172455 | prot | | falafel=20 |
+seitan | Seitan | val:145,26,5,2,1 | prot | gluten soja | portion=100 |
+steak-vegetal | Steak végétal | val:195,16,10,9.5,5 | prot | gluten soja | steak=90 | vegan soja
+
+## Viandes crues
+poulet | Blanc de poulet cru | usda:171077 | prot | viande | filet=150 | escalope
+poulet-cuisse | Haut de cuisse de poulet cru | usda:173627 | prot | viande | pièce=110 | desosse
+dinde | Escalope de dinde crue | usda:171098 | prot | viande | escalope=140 |
+boeuf-5 | Steak haché 5 % cru | usda:171790 | prot | viande | steak=125 | boeuf hache maigre
+boeuf-10 | Steak haché 10 % cru | usda:174030 | prot | viande | steak=125 | boeuf hache
+bavette | Bavette de bœuf crue | usda:168609 | prot | viande | pièce=150 | steak
+rumsteck | Rumsteck cru | usda:171804 | prot | viande | pièce=150 | steak boeuf
+boeuf-braiser | Bœuf à braiser cru | usda:174051 | prot | viande | portion=150 | paleron macreuse bourguignon pot-au-feu
+veau | Épaule de veau crue | usda:173843 | prot | viande | portion=150 | blanquette veau
+agneau-cru | Gigot d'agneau cru | usda:172576 | prot | viande | tranche=140 | mouton souris epaule
+canard-cru | Canard cru sans peau | usda:172410 | prot | viande | portion=150 | aiguillettes magret
+foie-volaille | Foie de volaille cru | usda:171060 | prot | viande | portion=120 | foies
+porc | Filet mignon de porc cru | usda:168249 | prot | viande porc | portion=150 |
+
+## Viandes cuites et charcuterie
+poulet-cuit | Blanc de poulet cuit | usda:171477 | prot | viande | filet=120 | escalope grille
+poulet-cuisse-cuit | Cuisse de poulet cuite | usda:172388 | prot | viande | cuisse=130 | haut de cuisse
+poulet-roti | Poulet rôti avec la peau | val:232,26,0,14.3,0 | prot | viande | portion=150 | rotisserie
+dinde-cuite | Dinde cuite | usda:171496 | prot | viande | escalope=110 |
+steak-cuit | Steak haché 5 % cuit | usda:171791 | prot | viande | steak=100 | boeuf
+steak-cuit-15 | Steak haché 15 % cuit | val:250,26,0,15.4,0 | prot | viande | steak=100 | boeuf
+entrecote | Entrecôte grillée | val:271,25.5,0,18.7,0 | prot | viande | pièce=200 | steak boeuf cote
+boeuf-roti | Rôti de bœuf | val:165,28,0,5.6,0 | prot | viande | tranche=60 |
+porc-cuit | Rôti de porc | val:187,29,0,7.6,0 | prot | viande porc | tranche=60 | filet mignon
+cote-porc | Côte de porc grillée | val:231,27,0,13.5,0 | prot | viande porc | côte=130 |
+agneau | Gigot d'agneau rôti | val:226,26.5,0,13.2,0 | prot | viande | tranche=80 | mouton
+canard | Magret de canard cuit | val:205,27,0,10.8,0 | prot | viande | magret=180 |
+jambon | Jambon blanc | val:112,20.6,0.8,2.9,0 | prot | viande porc | tranche=40 | jambon cuit superieur paris
+jambon-cru | Jambon cru | val:226,27.5,0.4,12.7,0 | prot | viande porc | tranche=15 | serrano parme bayonne prosciutto
+blanc-dinde | Blanc de dinde en tranches | val:104,21.4,1.1,1.6,0 | prot | viande | tranche=30 | blanc de poulet charcuterie jambon
+bacon | Bacon (filet fumé) | val:118,21,0.8,3.4,0 | prot | viande porc | tranche=12 |
+lardons | Lardons fumés | val:276,16.8,0.8,23,0 | prot | viande porc | portion=50 | poitrine fumee
+chorizo | Chorizo | val:438,23,2.6,37.5,0 | prot | viande porc | tranche=6 |
+saucisson | Saucisson sec | val:415,26,1.8,33.6,0 | prot | viande porc | tranche=7 |
+merguez | Merguez | val:285,15.6,1.2,24,0.4 | prot | viande | merguez=55 |
+saucisse | Saucisse (Toulouse, chipolata) | val:280,16.5,0.8,23.3,0 | prot | viande porc | chipolata=55;saucisse=125 |
+knack | Saucisse de Strasbourg | val:285,13,1.2,25.5,0 | prot | viande porc | saucisse=35 | knacki hot dog francfort
+pate | Pâté de campagne | val:318,14.5,2.8,27.6,0.3 | prot | viande porc | tranche=40 | terrine rillettes
+nuggets | Nuggets de poulet | val:248,14.8,17.5,13,1.2 | prot | viande gluten | nugget=18 | poulet pane
+cordon-bleu | Cordon bleu | val:226,13.6,14.5,12.5,1.2 | prot | viande gluten lait | cordon bleu=100 |
+
+## Poissons et fruits de mer
+saumon | Pavé de saumon cru | usda:175167 | prot | poisson | pavé=130 |
+saumon-cuit | Saumon cuit | usda:175168 | prot | poisson | pavé=120 |
+saumon-fume | Saumon fumé | val:182,22,0.5,10.2,0 | prot | poisson | tranche=35 |
+thon-frais | Thon frais cru | usda:175159 | prot | poisson | pavé=140 | tataki sashimi
+thon | Thon au naturel égoutté | usda:171986 | prot | poisson | boîte=112;demi-boîte=56 | thon en conserve
+thon-huile | Thon à l'huile égoutté | usda:173708 | prot | poisson | boîte=104 | thon en conserve
+cabillaud | Dos de cabillaud cru | usda:171955 | prot | poisson | dos=160 | morue poisson blanc
+cabillaud-cuit | Poisson blanc cuit | usda:171956 | prot | poisson | filet=130 | cabillaud colin lieu
+lieu | Lieu noir cru | usda:175129 | prot | poisson | filet=150 | colin poisson blanc
+merlan | Merlan cru | usda:173713 | prot | poisson | filet=150 | poisson blanc
+lotte | Lotte crue | usda:173676 | prot | poisson | portion=160 | queue de lotte
+sardines | Sardines à l'huile égouttées | usda:175139 | prot | poisson | sardine=25;boîte=90 |
+anchois | Anchois à l'huile égouttés | usda:174183 | prot | poisson | filet=4 |
+maquereau | Maquereau cru | usda:175119 | prot | poisson | filet=100 |
+truite | Truite crue | usda:173717 | prot | poisson | filet=120 |
+poisson-pane | Poisson pané | val:212,12.5,18.5,9.6,1.2 | prot | poisson gluten | bâtonnet=28;filet=100 | batonnets
+crevettes | Crevettes crues décortiquées | usda:175179 | prot | mer | portion=150 | gambas
+crevettes-cuites | Crevettes cuites | usda:175180 | prot | mer | crevette=8;portion=100 | gambas
+moules | Moules cuites | val:118,17.8,4.5,3,0 | prot | mer | portion=200 | marinieres
+moules-fraiches | Moules en coquille | val:24,3.3,1,0.6,0 | prot | mer | portion=600 | moules marinieres
+saint-jacques | Noix de Saint-Jacques | usda:174220 | prot | mer | noix=30 | petoncles
+calamar | Calamar cru | usda:174223 | prot | mer | portion=140 | encornet
+surimi | Surimi | val:102,7.8,12.5,2.2,0 | prot | poisson mer gluten oeuf | bâtonnet=17 |
+
+## Œufs
+oeuf | Œuf | usda:171287 | prot | oeuf | œuf=50 | oeufs
+blanc-oeuf | Blanc d'œuf | usda:172183 | prot | oeuf | blanc=33 | oeufs
+oeuf-dur | Œuf dur | usda:173424 | prot | oeuf | œuf=50 | oeufs
+oeuf-plat | Œuf au plat | usda:173423 | prot | oeuf | œuf=46 | oeufs
+oeufs-brouilles | Œufs brouillés | val:163,10.6,1.8,12.6,0 | prot | oeuf lait | portion=120 |
+omelette | Omelette nature | val:158,11.6,0.8,12.2,0 | prot | oeuf | omelette=120 | oeufs
+
+## Laitages
+skyr | Skyr nature | val:59,10.2,3.9,0.2,0 | lait | lait | pot=150;c. à soupe=30 | yaourt islandais proteine
+fromage-blanc | Fromage blanc 3 % | val:75,7.4,3.9,3.2,0 | lait | lait | pot=100;c. à soupe=30 |
+fromage-blanc-0 | Fromage blanc 0 % | val:47,7.6,3.9,0.1,0 | lait | lait | pot=100;c. à soupe=30 | maigre
+petit-suisse | Petit-suisse | val:118,9.4,3.4,7.4,0 | lait | lait | petit-suisse=60 |
+yaourt-grec | Yaourt grec | usda:171304 | lait | lait | pot=150;c. à soupe=30 | greek yogurt
+yaourt-grecque | Yaourt à la grecque | val:124,3.6,4.3,10.2,0 | lait | lait | pot=125 |
+yaourt | Yaourt nature | val:62,3.9,4.9,3,0 | lait | lait | pot=125 | yogourt
+yaourt-0 | Yaourt nature 0 % | val:41,4.4,5.3,0.1,0 | lait | lait | pot=125 |
+yaourt-fruits | Yaourt aux fruits | val:95,3.4,14.2,2.6,0.2 | lait | lait | pot=125 |
+creme-dessert | Crème dessert | val:132,3.3,20.5,4,0.4 | lait | lait | pot=125 | danette flan
+cottage | Cottage cheese | usda:172182 | lait | lait | pot=200;c. à soupe=30 |
+lait | Lait demi-écrémé | val:46,3.3,4.8,1.6,0 | lait | lait | verre=200;bol=250 |
+lait-entier | Lait entier | val:64,3.2,4.7,3.6,0 | lait | lait | verre=200 |
+lait-ecreme | Lait écrémé | usda:171269 | lait | lait | verre=200 |
+boisson-soja | Boisson soja nature | val:38,3.4,1.6,1.9,0.5 | lait | soja | verre=200 | lait vegetal
+boisson-amande | Boisson amande sans sucre | val:15,0.5,0.3,1.2,0.3 | lait | noix | verre=200 | lait vegetal
+boisson-avoine | Boisson avoine | val:45,0.6,7.6,1.2,0.6 | lait | gluten | verre=200 | lait vegetal
+creme-legere | Crème légère 15 % | val:163,2.8,4.6,15,0 | lait | lait | c. à soupe=20 | creme fraiche epaisse liquide
+creme | Crème fraîche 30 % | val:292,2.3,2.7,30,0 | lait | lait | c. à soupe=25 | creme epaisse liquide entiere
+fromage-frais | Fromage frais à tartiner | val:230,6.2,3.4,21.5,0 | lait | lait | c. à soupe=20 | philadelphia st moret cream cheese
+mozzarella | Mozzarella | val:246,18,1.2,18.8,0 | lait | lait | boule=125;tranche=20 |
+mozza-rapee | Mozzarella râpée | usda:170845 | lait | lait | poignée=30 | fromage rape pizza
+feta | Feta | usda:173420 | lait | lait | portion=40 | grecque brebis
+parmesan | Parmesan | usda:170848 | lait | lait | c. à soupe=8;portion=20 | grana padano
+emmental | Emmental râpé | val:368,28,0.5,28.5,0 | lait | lait | poignée=30 | gruyere fromage rape
+comte | Comté | val:418,27,0.5,34.4,0 | lait | lait | morceau=30 | gruyere beaufort
+cheddar | Cheddar | usda:173414 | lait | lait | tranche=20 |
+camembert | Camembert | val:276,20,0.5,21.6,0 | lait | lait | part=30 | brie coulommiers
+chevre | Bûche de chèvre | val:289,18.5,1,23.4,0 | lait | lait | rondelle=20 | fromage de chevre
+chevre-frais | Chèvre frais | val:206,11.5,2,16.8,0 | lait | lait | portion=30 | fromage de chevre
+ricotta | Ricotta | val:151,8.4,3.6,11.5,0 | lait | lait | c. à soupe=30 |
+roquefort | Roquefort | usda:171250 | lait | lait | morceau=25 | bleu
+bleu | Fromage bleu | usda:172175 | lait | lait | morceau=25 | gorgonzola bleu d'auvergne fourme
+gruyere | Gruyère | usda:171242 | lait | lait | morceau=25 | beaufort
+halloumi | Halloumi | val:321,21.5,2.2,25.2,0 | lait | lait | tranche=30 | fromage a griller
+mascarpone | Mascarpone | val:395,4.6,4.4,40,0 | lait | lait | c. à soupe=25 |
+kefir | Kéfir de lait | usda:170904 | lait | lait | verre=200 | lait fermente
+raclette | Fromage à raclette | val:350,23.5,1,28,0 | lait | lait | tranche=25 | reblochon
+burrata | Burrata | val:238,10,2,21.2,0 | lait | lait | demie=60;burrata=125 |
+fromage-fondu | Fromage fondu en portion | val:240,9.5,5.5,20,0 | lait | lait | portion=17 | vache qui rit kiri
+
+## Matières grasses
+huile-olive | Huile d'olive | usda:171413 | gras | | c. à soupe=10;c. à café=4 |
+huile-colza | Huile de colza | usda:172336 | gras | | c. à soupe=10;c. à café=4 | huile tournesol vegetale
+huile-sesame | Huile de sésame | usda:171016 | gras | sesame | c. à café=4 |
+huile-coco | Huile de coco | usda:171412 | gras | | c. à soupe=10 |
+beurre | Beurre | usda:173430 | gras | lait | noisette=10 |
+beurre-cacahuete | Beurre de cacahuète | usda:174265 | gras | arachide | c. à soupe=15;c. à café=7 | peanut butter puree de cacahuete
+puree-amande | Purée d'amande | usda:168588 | gras | noix | c. à soupe=15 |
+tahini | Tahini | usda:168604 | gras | sesame | c. à soupe=15 | puree de sesame tahin
+amandes | Amandes | usda:170567 | gras | noix | poignée=25;amande=1.2 | oleagineux
+noix | Noix | usda:170187 | gras | noix | poignée=25;cerneau=4 | oleagineux
+cajou | Noix de cajou | usda:170162 | gras | noix | poignée=25 | oleagineux
+noisettes | Noisettes | usda:170581 | gras | noix | poignée=25 | oleagineux
+noix-pecan | Noix de pécan | usda:170182 | gras | noix | poignée=25 | pecan
+noix-bresil | Noix du Brésil | usda:170569 | gras | noix | noix=5 |
+macadamia | Noix de macadamia | usda:170178 | gras | noix | poignée=25 |
+pignons | Pignons de pin | usda:170591 | gras | | c. à soupe=9 |
+pistaches | Pistaches | usda:170184 | gras | noix | poignée=25 | oleagineux
+cacahuetes | Cacahuètes | usda:172434 | gras | arachide | poignée=25 |
+chia | Graines de chia | usda:170554 | gras | | c. à soupe=10 |
+lin | Graines de lin | usda:169414 | gras | | c. à soupe=8 |
+sesame | Graines de sésame | usda:170150 | gras | sesame | c. à café=3 |
+graines-courge | Graines de courge | usda:170556 | gras | | c. à soupe=10 |
+graines-tournesol | Graines de tournesol | usda:170562 | gras | | c. à soupe=10 |
+coco-rapee | Noix de coco râpée | usda:170170 | gras | | c. à soupe=5 |
+lait-coco | Lait de coco | usda:170173 | gras | | c. à soupe=15;briquette=200 | creme de coco
+avocat | Avocat | usda:171705 | gras | | demi-avocat=70;avocat=140 |
+olives | Olives noires | usda:169094 | gras | | olive=4 |
+olives-vertes | Olives vertes | usda:169096 | gras | | olive=4 |
+guacamole | Guacamole | val:158,1.8,3.4,14.4,5.6 | gras | | c. à soupe=30 |
+
+## Légumes
+brocoli | Brocoli | usda:170379 | leg | | portion=150 |
+epinards | Épinards | usda:168462 | leg | | poignée=30;portion=150 |
+carotte | Carotte | usda:170393 | leg | | carotte=100 | rapees
+tomate | Tomate | usda:170457 | leg | | tomate=120 |
+tomates-cerises | Tomates cerises | usda:170457 | leg | | tomate cerise=12;poignée=100 |
+tomates-concassees | Tomates concassées en conserve | usda:170501 | leg | | demi-boîte=200;boîte=400 | pulpe pelees
+coulis | Coulis de tomate | usda:170054 | leg | | portion=100;c. à soupe=20 | puree de tomate passata
+concentre-tomate | Concentré de tomate | usda:170459 | leg | | c. à soupe=16 |
+tomates-sechees | Tomates séchées à l'huile | usda:169384 | leg | | pétale=6 |
+poivron | Poivron rouge | usda:170108 | leg | | poivron=150 |
+poivron-vert | Poivron vert | usda:170427 | leg | | poivron=150 |
+oignon | Oignon | usda:170000 | leg | | oignon=100 |
+oignon-rouge | Oignon rouge | usda:170000 | leg | | oignon=100 |
+echalote | Échalote | usda:170499 | leg | | échalote=25 |
+ail | Ail | usda:169230 | leg | | gousse=4 |
+courgette | Courgette | usda:169291 | leg | | courgette=200 |
+aubergine | Aubergine | usda:169228 | leg | | aubergine=250 |
+champignons | Champignons de Paris | usda:169251 | leg | | portion=100 |
+shiitake | Shiitakés | usda:169242 | leg | | portion=60 | champignons
+haricots-verts | Haricots verts | usda:169961 | leg | | portion=150 |
+asperges | Asperges vertes | usda:168389 | leg | | asperge=18 |
+concombre | Concombre | usda:168409 | leg | | demi-concombre=150 |
+salade | Salade verte | usda:169249 | leg | | portion=50 | laitue mesclun batavia
+romaine | Laitue romaine | usda:169247 | leg | | cœur=120 | salade
+roquette | Roquette | usda:169387 | leg | | poignée=20 | salade
+chou | Chou blanc | usda:169975 | leg | | portion=80 |
+chou-rouge | Chou rouge | usda:169977 | leg | | portion=60 |
+pak-choi | Pak choï | usda:170390 | leg | | pak choï=200 | bok choy chou chinois
+choucroute-crue | Choucroute nature | usda:169279 | leg | | portion=200 | chou fermente
+chou-fleur | Chou-fleur | usda:169986 | leg | | portion=200 |
+choux-bruxelles | Choux de Bruxelles | usda:170383 | leg | | portion=150 |
+kale | Chou kale | usda:168421 | leg | | poignée=30 |
+poireau | Poireau | usda:169246 | leg | | poireau=150 |
+butternut | Courge butternut | usda:169295 | leg | | portion=250 | doubeurre
+potiron | Potiron | usda:168448 | leg | | portion=300 | potimarron citrouille courge
+betterave | Betterave cuite | usda:169146 | leg | | betterave=100 |
+navet | Navet | usda:170465 | leg | | navet=100 |
+panais | Panais | usda:170417 | leg | | panais=150 |
+celeri-rave | Céleri-rave | usda:170400 | leg | | portion=150 | celeri boule remoulade
+topinambour | Topinambour | usda:169236 | leg | | portion=150 |
+artichaut | Artichaut cuit | usda:168386 | leg | | artichaut=120 | coeur d'artichaut
+endive | Endive | usda:170404 | leg | | endive=150 | chicon
+blette | Blettes | usda:169991 | leg | | portion=150 | bette
+mache | Mâche | usda:169219 | leg | | portion=50 | doucette
+radis | Radis | usda:169276 | leg | | radis=8 |
+celeri | Céleri branche | usda:169988 | leg | | branche=50 |
+fenouil | Fenouil | usda:169385 | leg | | fenouil=200 |
+petits-pois | Petits pois | usda:170420 | leg | | portion=100 |
+mais | Maïs en conserve | usda:169216 | leg | | petite boîte=140;c. à soupe=20 |
+pousses-soja | Pousses de soja | usda:169957 | leg | | poignée=50 | germes haricot mungo
+soupe | Soupe de légumes | val:38,0.9,5.4,1.2,1.1 | leg | | bol=300 | veloute potage
+ratatouille | Ratatouille | val:58,1,4.6,3.6,1.8 | leg | | portion=200 |
+crudites | Salade composée sans sauce | val:22,1.2,2.8,0.3,1.6 | leg | | portion=150 | crudites
+
+## Fruits
+banane | Banane | usda:173944 | fruit | | banane=120 |
+pomme | Pomme | usda:171688 | fruit | | pomme=150 |
+poire | Poire | usda:169118 | fruit | | poire=160 |
+orange | Orange | usda:169097 | fruit | | orange=150 |
+clementine | Clémentine | usda:168195 | fruit | | clémentine=60 | mandarine
+kiwi | Kiwi | usda:168153 | fruit | | kiwi=75 |
+fraises | Fraises | usda:167762 | fruit | | fraise=15;portion=150 |
+framboises | Framboises | usda:167755 | fruit | | portion=100 |
+mures | Mûres | usda:173946 | fruit | | portion=100 |
+groseilles | Groseilles | usda:173964 | fruit | | portion=100 | cassis
+myrtilles | Myrtilles | usda:171711 | fruit | | portion=80 |
+fruits-rouges | Fruits rouges surgelés | val:46,1,7.2,0.4,4.5 | fruit | | portion=120 | melange
+mangue | Mangue | usda:169910 | fruit | | demi-mangue=130 |
+ananas | Ananas | usda:169124 | fruit | | tranche=80 |
+peche | Pêche | usda:169928 | fruit | | pêche=130 |
+nectarine | Nectarine | usda:169914 | fruit | | nectarine=140 | brugnon
+figue | Figue fraîche | usda:173021 | fruit | | figue=50 |
+litchi | Litchi | usda:169086 | fruit | | litchi=10 | lychee
+abricot | Abricot | usda:171697 | fruit | | abricot=40 |
+prune | Prune | usda:169949 | fruit | | prune=45 | quetsche mirabelle
+cerises | Cerises | usda:171719 | fruit | | poignée=100 |
+raisin | Raisin | usda:174683 | fruit | | grappe=125 |
+melon | Melon | usda:169092 | fruit | | demi-melon=250 |
+pasteque | Pastèque | usda:167765 | fruit | | tranche=250 |
+pamplemousse | Pamplemousse | val:36,0.7,6.6,0.2,1.3 | fruit | | demi-pamplemousse=130 |
+grenade | Grenade en grains | usda:169134 | fruit | | c. à soupe=15 |
+citron | Jus de citron | usda:167747 | fruit | | c. à soupe=10;demi-citron=20 |
+citron-vert | Jus de citron vert | usda:168156 | fruit | | c. à soupe=10;demi-citron vert=15 |
+dattes | Dattes | usda:168191 | fruit | | datte=9 | medjool deglet
+raisins-secs | Raisins secs | usda:168165 | fruit | | c. à soupe=12 |
+abricots-secs | Abricots secs | usda:173941 | fruit | | abricot sec=8 |
+pruneaux | Pruneaux | usda:168162 | fruit | | pruneau=8 | prune seche
+figues-seches | Figues sèches | usda:174665 | fruit | | figue sèche=20 |
+compote | Compote sans sucres ajoutés | val:53,0.3,11.8,0.2,1.7 | fruit | | gourde=90;pot=100 | pomme
+
+## Sucré
+miel | Miel | usda:169640 | sucre | | c. à café=8;c. à soupe=20 |
+sirop-erable | Sirop d'érable | usda:169661 | sucre | | c. à soupe=15;c. à café=6 |
+confiture | Confiture | usda:169641 | sucre | | c. à café=10;c. à soupe=20 |
+sucre | Sucre | usda:169655 | sucre | | c. à café=4;morceau=5 |
+pate-tartiner | Pâte à tartiner chocolat-noisette | val:539,6.3,57.5,30.9,3.4 | sucre | noix lait soja | c. à soupe=15 | nutella
+chocolat-noir | Chocolat noir 70 % | usda:170273 | sucre | | carré=10 |
+chocolat-lait | Chocolat au lait | usda:167587 | sucre | lait | carré=8;tablette=100 |
+cacao | Cacao non sucré | val:372,20,13,21,28 | sucre | | c. à café=3;c. à soupe=7 | poudre
+croissant | Croissant | usda:174987 | sucre | gluten lait | croissant=55 | viennoiserie
+pain-chocolat | Pain au chocolat | val:414,7.4,45,22.4,2.8 | sucre | gluten lait | pain au chocolat=70 | chocolatine viennoiserie
+brioche | Brioche | val:358,8.6,50,13.2,2 | sucre | gluten lait oeuf | tranche=40 | viennoiserie
+crepe | Crêpe nature | val:198,6.6,27,6.8,1 | sucre | gluten lait oeuf | crêpe=60 |
+gaufre | Gaufre | val:295,7.6,37,12.6,1.2 | sucre | gluten lait oeuf | gaufre=75 |
+pancake | Pancake | usda:175009 | sucre | gluten lait oeuf | pancake=40 |
+cookie | Cookie aux pépites de chocolat | val:492,5.6,62,23.8,3 | sucre | gluten lait oeuf | cookie=30;grand cookie=75 |
+biscuit | Biscuits secs | val:456,7.2,72,15,3 | sucre | gluten lait | biscuit=8 | petit beurre gateau sec
+muffin | Muffin | val:398,5.8,48,20,1.6 | sucre | gluten lait oeuf | muffin=85 |
+gateau-chocolat | Gâteau au chocolat | val:396,5.6,46,20.6,2.8 | sucre | gluten lait oeuf | part=80 | fondant brownie
+tarte-pommes | Tarte aux pommes | val:248,2.8,33,11.2,2 | sucre | gluten lait | part=130 |
+glace | Glace à la vanille | usda:167575 | sucre | lait | boule=50 | creme glacee
+sorbet | Sorbet | val:114,0.4,27.4,0.2,0.8 | sucre | | boule=50 |
+mousse-chocolat | Mousse au chocolat | val:268,5.4,27,14.8,2.2 | sucre | lait oeuf | pot=60 |
+tiramisu | Tiramisu | val:288,5.2,28,17,0.6 | sucre | lait oeuf gluten | part=110 |
+donut | Donut | val:412,6.2,46,22.4,1.8 | sucre | gluten lait oeuf | donut=60 | beignet
+barre-chocolat | Barre chocolatée | val:486,6.8,60,23.6,1.8 | sucre | lait arachide | barre=50 | snickers mars twix
+barre-cereales | Barre de céréales | val:412,6.2,67,12,4.6 | sucre | gluten noix | barre=25 |
+barre-proteinee | Barre protéinée | val:362,34,30,12.4,7 | prot | lait soja | barre=55 |
+whey | Whey en poudre | usda:173180 | prot | lait | dose=30 | proteine shaker
+bonbons | Bonbons | val:342,5.5,78,0.2,0 | sucre | | bonbon=5 | haribo gelifies
+chips | Chips | val:536,6.2,50,33.6,4.6 | gras | | poignée=25;petit sachet=30 | aperitif
+popcorn | Pop-corn | usda:167959 | fecu | | bol=20 | popcorn
+
+## Plats et restauration
+pizza-margherita | Pizza margherita | val:238,10,29,8.6,2 | plat | gluten lait | part=110;demi-pizza=200;pizza=400 |
+pizza-reine | Pizza jambon-fromage | val:234,11.4,26.5,8.8,1.9 | plat | gluten lait viande porc | part=110;demi-pizza=210;pizza=420 | regina reine
+pizza-4-fromages | Pizza 4 fromages | val:266,12.2,27.4,11.6,1.7 | plat | gluten lait | part=110;demi-pizza=200;pizza=400 |
+burger | Burger classique | usda:170694 | plat | gluten viande | burger=110 | hamburger fast food
+cheeseburger | Cheeseburger | val:262,13.6,26.4,11,1.6 | plat | gluten viande lait | burger=120 | mcdo fast food
+burger-double | Grand burger (fast-food) | val:231,12.2,19.2,11.6,1.4 | plat | gluten viande lait | burger=220 | big mac whopper fast food
+burger-maison | Burger de restaurant | val:248,14,17.5,13.4,1.3 | plat | gluten viande lait | burger=300 | gourmet
+hot-dog | Hot-dog | val:262,9.8,23.5,14.2,1.3 | plat | gluten viande porc | hot-dog=130 |
+kebab | Kebab (sandwich) | val:218,11.6,18.4,10.6,1.5 | plat | gluten viande | kebab=350 | doner grec
+assiette-kebab | Kebab-frites (assiette) | val:212,11,16.5,11.3,1.8 | plat | viande | assiette=500 | doner grec
+tacos | Tacos français (viande, frites) | val:232,10.2,22,11.2,1.6 | plat | gluten viande lait | taille M=400;taille L=600 | o'tacos french tacos
+sandwich-jambon | Sandwich jambon-beurre | val:268,10.8,31.5,10.6,1.9 | plat | gluten viande porc lait | sandwich=210 | baguette
+sandwich-poulet | Sandwich poulet-crudités | val:222,10.8,25,8.6,1.9 | plat | gluten viande oeuf | sandwich=230 | baguette club
+sandwich-thon | Sandwich thon-crudités | val:228,10.4,25.5,9,1.9 | plat | gluten poisson oeuf | sandwich=230 | baguette club
+panini | Panini | val:262,11.8,28.5,11,1.6 | plat | gluten lait | panini=200 |
+croque-monsieur | Croque-monsieur | val:266,13.4,22.8,13.4,1.4 | plat | gluten lait viande porc | croque=150 |
+wrap-poulet | Wrap au poulet | val:214,11,21.5,8.9,1.7 | plat | gluten viande | wrap=200 |
+quiche | Quiche lorraine | val:288,9.6,19.4,18.8,1.1 | plat | gluten lait oeuf viande porc | part=150 | tarte salee
+galette-complete | Galette complète | val:186,11.2,15.2,8.8,1.8 | plat | oeuf lait viande porc | galette=230 | crepe sarrasin bretonne
+lasagnes | Lasagnes à la bolognaise | val:148,7.6,12.6,7.2,1.3 | plat | gluten lait viande | part=300 |
+bolognaise | Pâtes à la bolognaise | val:136,6.8,17,4.3,1.6 | plat | gluten viande | assiette=350 | spaghetti bolo
+carbonara | Pâtes à la carbonara | val:206,8.4,20.2,10,1.1 | plat | gluten lait oeuf viande porc | assiette=350 | spaghetti
+pates-pesto | Pâtes au pesto | val:214,6.4,25.5,9.4,1.8 | plat | gluten lait noix | assiette=300 |
+pates-fromage | Pâtes au fromage | val:188,7.6,22.5,7.3,1.1 | plat | gluten lait | assiette=300 | mac and cheese gratin
+risotto | Risotto aux champignons | val:142,3.7,19.8,5.1,0.9 | plat | lait | assiette=300 |
+hachis | Hachis parmentier | val:131,7.1,10.4,6.6,1.3 | plat | viande lait | part=300 |
+gratin-dauphinois | Gratin dauphinois | val:142,3.6,12.4,8.5,1.3 | plat | lait | part=200 |
+couscous | Couscous viande et légumes | val:128,8,12.8,4.7,1.9 | plat | gluten viande | assiette=450 |
+paella | Paëlla | val:138,8.2,17,4,1 | plat | viande mer | assiette=350 |
+chili | Chili con carne | val:114,8,8.8,4.4,3.4 | plat | viande | assiette=300 |
+curry-poulet | Curry de poulet et riz | val:142,8.4,16,4.6,1 | plat | viande lait | assiette=400 | tikka masala
+riz-cantonais | Riz cantonais | val:164,5.2,25,4.6,0.9 | plat | oeuf viande porc soja | assiette=250 | riz saute
+pad-thai | Pad thaï | val:166,7.4,21,5.8,1.2 | plat | arachide oeuf mer soja | assiette=350 |
+nouilles-sautees | Nouilles sautées au poulet | val:150,7.8,18.6,4.9,1.3 | plat | gluten viande soja | assiette=350 | wok
+ramen | Ramen | val:86,4.8,10,3,0.6 | plat | gluten oeuf soja viande | bol=600 | soupe nouilles
+bo-bun | Bo bun | val:118,6.2,14.6,3.8,1.2 | plat | viande arachide soja | bol=500 | vermicelles nems
+nem | Nem | val:236,8.2,22.5,12.4,1.4 | plat | viande porc | nem=55 | rouleau imperial
+rouleau-printemps | Rouleau de printemps | val:122,5,20,2,1.4 | plat | mer | rouleau=100 |
+sushi | Sushi saumon | val:164,7,25,3.8,0.5 | plat | poisson soja | sushi=30 | nigiri japonais
+maki | Maki | val:148,4.6,26,2.6,0.9 | plat | poisson soja | maki=20 | california roll japonais
+poke | Poke bowl saumon | val:148,7,16.8,5.4,1.8 | plat | poisson soja sesame | bol=450 |
+salade-cesar | Salade César | val:152,9.4,6,9.8,1.2 | plat | viande lait gluten oeuf poisson | assiette=300 |
+salade-nicoise | Salade niçoise | val:102,6.6,5,6,1.6 | plat | poisson oeuf | assiette=350 |
+taboule | Taboulé | val:166,3.9,22.8,6.2,2.2 | plat | gluten | portion=200 |
+salade-pates | Salade de pâtes | val:172,5.2,22,6.8,1.4 | plat | gluten | portion=250 | piemontaise
+blanquette | Blanquette de veau | val:118,10.4,3.6,6.8,0.7 | plat | viande lait | portion=250 |
+bourguignon | Bœuf bourguignon | val:122,12.6,3.6,5.8,0.7 | plat | viande porc | portion=250 | daube
+choucroute | Choucroute garnie | val:142,8.2,5.2,9.4,1.8 | plat | viande porc | assiette=400 |
+raclette-repas | Raclette (repas complet) | val:205,10.8,8.6,14,0.8 | plat | lait viande porc | assiette=450 |
+tartiflette | Tartiflette | val:182,7.6,11,11.8,1.1 | plat | lait viande porc | part=300 | reblochon
+
+## Sauces
+sauce-soja | Sauce soja | usda:174277 | sauce | soja gluten | c. à soupe=12 |
+nuoc-mam | Sauce nuoc-mam | usda:174531 | sauce | poisson | c. à soupe=15 | sauce poisson fish sauce
+miso | Miso | usda:172442 | sauce | soja gluten | c. à soupe=18 | pate de soja
+sriracha | Sauce pimentée sriracha | usda:171186 | sauce | | c. à café=5 | piment harissa
+moutarde | Moutarde | usda:172234 | sauce | | c. à café=5 |
+vinaigre | Vinaigre de cidre | usda:173469 | sauce | | c. à soupe=10 |
+balsamique | Vinaigre balsamique | usda:172241 | sauce | | c. à soupe=10 |
+mayonnaise | Mayonnaise | val:688,1.2,1.4,75,0 | sauce | oeuf | c. à soupe=15;c. à café=6 |
+ketchup | Ketchup | usda:168556 | sauce | | c. à soupe=17 |
+sauce-bbq | Sauce barbecue | val:152,1,35,0.5,0.8 | sauce | | c. à soupe=17 |
+sauce-blanche | Sauce blanche (kebab) | val:262,1.8,6,25.6,0 | sauce | lait oeuf | c. à soupe=20 |
+sauce-algerienne | Sauce samouraï / algérienne | val:452,1.4,9.5,45,0.6 | sauce | oeuf | c. à soupe=20 | fast food
+vinaigrette | Vinaigrette | val:436,0.6,3.2,46.5,0.2 | sauce | | c. à soupe=12 |
+pesto | Pesto vert | val:462,5,6,46,2 | sauce | lait noix | c. à soupe=15 | basilic
+sauce-tomate | Sauce tomate cuisinée | val:58,1.5,7.2,2.3,1.6 | sauce | | portion=125 | sauce pates
+bechamel | Béchamel | val:122,3.9,9.2,7.7,0.3 | sauce | lait gluten | portion=60 |
+tzatziki | Tzatziki | val:96,3.8,3.8,7.2,0.5 | sauce | lait | c. à soupe=25 |
+
+## Boissons
+eau | Eau | val:0,0,0,0,0 | boisson | | verre=200 |
+cafe | Café noir | usda:171881 | boisson | | tasse=100 | expresso
+cappuccino | Cappuccino | val:44,2.4,3.8,2,0 | boisson | lait | tasse=200 | latte cafe au lait
+chocolat-chaud | Chocolat chaud | val:82,3.5,11.2,2.5,0.7 | boisson | lait | bol=250 |
+the | Thé sans sucre | val:1,0,0.2,0,0 | boisson | | tasse=200 | tisane infusion
+jus-orange | Jus d'orange | usda:169100 | boisson | | verre=200 |
+jus-pomme | Jus de pomme | val:46,0.1,11.2,0.1,0.1 | boisson | | verre=200 |
+smoothie | Smoothie de fruits | val:54,0.6,12,0.2,1 | boisson | | bouteille=250 |
+cola | Cola | usda:174852 | boisson | | canette=330;verre=250 | coca pepsi soda
+cola-zero | Soda sans sucre | val:0.4,0,0,0,0 | boisson | | canette=330 | coca zero light
+the-glace | Thé glacé | val:28,0,6.8,0,0 | boisson | | canette=330 | ice tea
+limonade | Limonade | val:38,0,9.4,0,0 | boisson | | verre=250 | orangina soda
+energisante | Boisson énergisante | val:46,0,11,0,0 | boisson | | canette=250 | red bull monster
+boisson-sport | Boisson de l'effort | val:25,0,6.2,0,0 | boisson | | bouteille=500 | isotonique powerade
+biere | Bière | usda:168746 | boisson | gluten | demi=250;pinte=500 | alcool
+vin | Vin rouge | usda:173190 | boisson | | verre=120 | alcool blanc rose
+
+## Herbes et épices
+gingembre | Gingembre frais | usda:169231 | epice | | c. à café=5 |
+persil | Persil | usda:170416 | epice | | c. à soupe=4 |
+basilic | Basilic | usda:172232 | epice | | feuille=0.5;poignée=5 |
+coriandre | Coriandre | usda:169997 | epice | | c. à soupe=4 |
+ciboulette | Ciboulette | usda:169994 | epice | | c. à soupe=3 |
+menthe | Menthe | usda:173474 | epice | | c. à soupe=4 |
+aneth | Aneth | usda:172233 | epice | | c. à soupe=2 |
+paprika | Paprika | usda:171329 | epice | | c. à café=2 |
+cumin | Cumin | usda:170923 | epice | | c. à café=2 |
+curry | Curry | usda:170924 | epice | | c. à café=2 |
+curcuma | Curcuma | usda:172231 | epice | | c. à café=2 |
+garam-masala | Garam masala | val:330,13,42,14,28 | epice | | c. à café=2 | epices indiennes
+ras-el-hanout | Ras el hanout | val:300,12,36,11,28 | epice | | c. à café=2 | epices couscous tajine
+piment | Piment en poudre | usda:170932 | epice | | pincée=0.5 | cayenne espelette
+thym | Thym séché | usda:170938 | epice | | c. à café=1 | herbes de provence
+origan | Origan séché | usda:171328 | epice | | c. à café=1 |
+muscade | Noix de muscade | usda:171326 | epice | | pincée=0.5 |
+cannelle | Cannelle | usda:171320 | epice | | c. à café=2 |
+cornichons | Cornichons | usda:169379 | epice | | cornichon=8 |
+capres | Câpres | usda:172238 | epice | | c. à café=4 |
+bouillon | Bouillon en cube | usda:171563 | epice | | cube=10 | volaille legumes
+levure | Levure chimique | usda:172803 | epice | | sachet=11 | levure patisserie

@@ -1,0 +1,32 @@
+{
+  "name": "assiette",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "foods": "python3 -I tools/build_foods.py tools/foods.txt tools/sr.csv src/data/foods.json"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@netlify/blobs": "^11.1.15",
+    "@netlify/functions": "^7.1.1",
+    "@phosphor-icons/core": "^2.1.1",
+    "@preact/signals": "^2.12.0",
+    "preact": "^11.3.0",
+    "zxing-wasm": "^3.1.9"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^22.20.8",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}

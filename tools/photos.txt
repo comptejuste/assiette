@@ -1,0 +1,153 @@
+# id de la recette | bowl ou plate | description pour le générateur d'images
+porridge-banane | bowl | The bowl holds creamy oat porridge topped with a neat row of banana slices, a drizzle of peanut butter and a pinch of cinnamon.
+skyr-granola | bowl | The bowl holds thick white skyr yogurt topped with golden granola clusters, fresh blueberries and a thin drizzle of honey.
+oeufs-avocat | plate | The plate holds two slices of toasted wholemeal bread spread with mashed avocado and topped with soft creamy scrambled eggs and chopped chives.
+pancakes-proteines | plate | The plate holds a few small golden oat pancakes slightly overlapping, with a spoonful of white yogurt, fresh blueberries and a little maple syrup.
+overnight-pomme | bowl | The bowl holds creamy overnight oats topped with diced fresh apple, chopped almonds and a dusting of cinnamon.
+tartines-ricotta | plate | The plate holds two slices of toasted wholemeal bread with white ricotta, sliced fresh strawberries, crushed pistachios and a drizzle of honey.
+omelette-epinards | plate | The plate holds a folded golden omelette filled with wilted spinach, crumbled white feta on top, and one slice of wholemeal bread beside it.
+smoothie-rouge | bowl | The bowl holds a thick pink berry smoothie topped with raspberries, blueberries, banana slices and a line of granola.
+chia-mangue | bowl | The bowl holds creamy white chia pudding with visible black chia seeds, topped with bright diced fresh mango and shredded coconut.
+toast-saumon | plate | The plate holds two slices of dark rye toast with cream cheese, cucumber slices, folded smoked salmon, a halved soft-boiled egg and fresh dill.
+tofu-brouille | plate | The plate holds yellow turmeric scrambled tofu with halved cherry tomatoes and chives, next to two slices of toasted wholemeal bread.
+burrito-matin | plate | The plate holds one wholewheat tortilla burrito cut in half, the cut sides showing scrambled eggs, black beans, melted cheese and tomato.
+pain-perdu | plate | The plate holds two slices of golden French toast with a spoonful of white yogurt, warm red berries and a little maple syrup.
+bowl-saumon | bowl | The bowl holds white rice, a seared salmon fillet, sliced avocado, cucumber slices, green edamame beans and sesame seeds, arranged in neat sections.
+poulet-patate-douce | plate | The plate holds a sliced roasted chicken breast with paprika, roasted orange sweet potato cubes and bright green broccoli florets.
+bolognaise-complete | plate | The plate holds brown wholewheat spaghetti with a rich beef bolognese sauce, a little grated parmesan and two basil leaves.
+curry-pois-chiches | bowl | The bowl holds a creamy orange chickpea curry with spinach on one side and white basmati rice on the other side.
+chili-maison | bowl | The bowl holds chili con carne with minced beef, red kidney beans and red pepper in tomato sauce, with white rice on one side.
+cabillaud-lentilles | plate | The plate holds a white flaky cod fillet with a light creamy mustard sauce, on green lentils and soft melted leeks.
+wok-boeuf | bowl | The bowl holds stir-fried egg noodles with thin strips of beef, broccoli florets and red pepper strips in a glossy soy sauce.
+cesar-poulet | bowl | The bowl holds a Caesar salad with crisp romaine lettuce, sliced grilled chicken breast, golden croutons, parmesan shavings and creamy dressing.
+taboule-quinoa | bowl | The bowl holds a quinoa tabbouleh with chickpeas, diced cucumber, halved cherry tomatoes, crumbled feta, parsley and mint.
+burrito-bowl | bowl | The bowl holds white rice, spiced diced chicken, black beans, sweetcorn, diced tomato, mashed avocado and coriander, arranged in neat sections.
+wrap-houmous | plate | The plate holds one wholewheat tortilla wrap cut in half, the cut sides showing chicken, hummus, grated carrot, cucumber and rocket.
+bavette-pdt | plate | The plate holds sliced medium-rare flank steak with soft shallots, golden roasted potato wedges and green beans.
+crevettes-ail | plate | The plate holds pan-fried garlic prawns with sliced zucchini on white rice, chopped parsley and a lemon wedge.
+pates-poulet-champignons | plate | The plate holds penne pasta in a light cream sauce with pieces of chicken, sliced browned mushrooms, parsley and grated parmesan.
+saumon-asperges | plate | The plate holds a roasted salmon fillet, green asparagus spears, halved roasted baby potatoes and a spoonful of white dill yogurt sauce.
+salade-thon | bowl | The bowl holds a salad of white beans, flaked tuna, halved cherry tomatoes, black olives, red onion slices and rocket leaves.
+soba-tofu | bowl | The bowl holds soba noodles with crispy golden tofu cubes, green edamame, shredded red cabbage, grated carrot and sesame seeds.
+chakchouka | bowl | The bowl holds shakshuka: three poached eggs in a spiced red tomato and pepper sauce, with crumbled feta and parsley.
+dahl-corail | bowl | The bowl holds a creamy golden red-lentil dal with a little spinach and coriander, with white rice on one side.
+poke-thon | bowl | The bowl holds white rice with cubes of raw red tuna, diced mango, sliced avocado, cucumber, shredded red cabbage and sesame seeds, arranged in neat sections.
+couscous-express | plate | The plate holds fluffy couscous with braised chicken pieces, carrot slices, zucchini and chickpeas in a light tomato broth.
+galette-bretonne | plate | The plate holds a square folded brown buckwheat galette with a fried egg in the centre, ham and melted cheese, with a small green salad beside it.
+filet-mignon | plate | The plate holds pork tenderloin medallions with a creamy mustard sauce, smooth mashed potatoes and green beans.
+riz-saute | bowl | The bowl holds egg fried rice with green peas, diced carrot, scrambled egg pieces and chopped chives.
+burger-maison | plate | The plate holds one homemade beef burger in a round bun seen from above with cheddar, lettuce and tomato peeking out, next to golden potato wedges.
+pita-pizza | plate | The plate holds two small round pita pizzas with tomato sauce, melted mozzarella, ham pieces, sliced mushrooms and fresh rocket.
+bouillon-poulet | bowl | The bowl holds a clear chicken broth with rice noodles, shredded chicken, sliced mushrooms, carrot slices, bean sprouts, coriander and a lime wedge.
+veloute-potiron | bowl | The bowl holds a smooth bright orange pumpkin soup with a halved soft-boiled egg, pumpkin seeds and a small swirl of cream.
+salade-lentilles | plate | The plate holds a salad of green lentils, diced purple beetroot, slices of goat cheese, walnuts and rocket leaves.
+gratin-chou-fleur | bowl | The bowl holds a golden baked cauliflower gratin with small pieces of ham and browned melted cheese on top.
+sardines-pdt | plate | The plate holds canned sardine fillets on sliced boiled potatoes, with cucumber and radish slices and a white yogurt chive sauce.
+aubergine-quinoa | plate | The plate holds a roasted halved eggplant with scored flesh, drizzled with creamy tahini sauce, on quinoa with chickpeas, pomegranate seeds and parsley.
+tacos-boeuf | plate | The plate holds three small soft corn tortillas laid open, filled with spiced minced beef, black beans, tomato salsa, avocado and coriander.
+dinde-boulgour | plate | The plate holds sliced pan-seared turkey escalope with bulgur wheat and stewed zucchini, eggplant and red pepper in tomato sauce, with basil.
+truite-amandes | plate | The plate holds a pan-fried trout fillet with toasted flaked almonds, white rice, green beans and a lemon wedge.
+pates-mozza | bowl | The bowl holds a cold pasta salad with fusilli, halved cherry tomatoes, torn mozzarella, cured ham, rocket and a little green pesto.
+soupe-lentilles | bowl | The bowl holds a thick rustic lentil soup with diced carrots and tomato, a little olive oil and parsley on top.
+sandwich-dinde | plate | The plate holds one wholemeal sandwich cut in half diagonally, the cut sides showing sliced turkey, avocado, tomato and lettuce.
+tortilla-pdt | plate | The plate holds two wedges of thick golden Spanish potato omelette with a small green salad.
+fromage-blanc-framboises | bowl | The bowl holds smooth white fromage blanc topped with fresh raspberries, chopped almonds and a drizzle of honey.
+banane-cacahuete | plate | The plate holds banana slices arranged in a loose circle, each topped with a small dollop of peanut butter.
+shake-banane | bowl | The bowl holds a pale creamy banana milkshake with fine foam, topped with a few banana slices and a pinch of rolled oats.
+pomme-amandes | plate | The plate holds red apple wedges fanned out next to a small handful of whole almonds.
+houmous-crudites | plate | The plate holds a round pool of creamy hummus with olive oil in the centre, surrounded by carrot sticks, cucumber sticks, radishes and pita triangles.
+galettes-cottage | plate | The plate holds three round puffed rice cakes topped with white cottage cheese, sliced cherry tomatoes and chopped chives.
+boules-energie | plate | The plate holds four small round dark cocoa and date energy balls, lightly dusted with cocoa, with a few rolled oats.
+oeufs-clementines | plate | The plate holds two hard-boiled eggs cut in half with a pinch of pepper, next to peeled clementine segments.
+mug-cake | bowl | The bowl holds a moist round chocolate sponge cake with a melted chocolate centre and a light dusting of cocoa.
+yaourt-kiwi | bowl | The bowl holds thick white Greek yogurt topped with diced green kiwi, green pumpkin seeds and a drizzle of honey.
+edamame-sel | bowl | The bowl holds bright green edamame pods sprinkled with flaky sea salt, with a small lime wedge.
+riz-au-lait | bowl | The bowl holds creamy white rice pudding with a light dusting of cinnamon in the centre.
+tartine-dinde | plate | The plate holds one slice of toasted wholemeal bread with cream cheese, folded slices of turkey ham and cucumber slices.
+
+# Deuxième série : les 85 plats ajoutés pour arriver à 150
+porridge-poire | bowl | The bowl holds creamy oat porridge topped with diced ripe pear, dark chocolate shavings and chopped hazelnuts.
+porridge-coco | bowl | The bowl holds creamy white oat porridge topped with bright orange mango cubes and golden toasted shredded coconut.
+bircher-framboise | bowl | The bowl holds chocolate brown overnight oats topped with fresh whole red raspberries.
+crepes-sarrasin | plate | The plate holds two thin brown buckwheat crepes folded in quarters with a spoonful of white fresh cheese, banana slices and a drizzle of honey.
+croque-dinde | plate | The plate holds one golden toasted cheese and turkey sandwich cut diagonally in two triangles, melted cheese visible, with fresh tomato slices beside it.
+bagel-saumon | plate | The plate holds one open toasted bagel, both halves spread with cream cheese and topped with smoked salmon, cucumber slices, avocado and fresh dill.
+oeufs-cocotte | bowl | The bowl holds two baked eggs with bright runny yolks set on creamy spinach, sprinkled with grated parmesan, with two toast fingers on the side.
+muffins-oeufs | plate | The plate holds three small golden egg muffins with visible pieces of ham, spinach and red pepper.
+semoule-abricots | bowl | The bowl holds smooth creamy pale semolina pudding topped with diced dried apricots, chopped almonds and a little honey.
+tartines-amande | plate | The plate holds two slices of toasted wholemeal bread spread with almond butter and covered with thin pear slices, pumpkin seeds and cinnamon.
+oeufs-turcs | bowl | The bowl holds thick white yogurt topped with two poached eggs, a red paprika butter drizzle and fresh dill, with a slice of toasted bread on the edge.
+oeufs-coque | plate | The plate holds two soft-boiled eggs in their shells with the tops cut off showing runny orange yolks, buttered toast fingers, small sticks of hard cheese and orange wedges.
+cottage-peche | bowl | The bowl holds white cottage cheese topped with fresh peach wedges, golden granola and chopped hazelnuts.
+smoothie-vert | bowl | The bowl holds a thick bright green smoothie topped with kiwi slices, banana slices and a pinch of oats.
+quinoa-rouge | bowl | The bowl holds creamy cooked white quinoa with warm mixed red berries and a drizzle of almond butter on top.
+mousse-cacao | bowl | The bowl holds smooth light brown cocoa yogurt mousse topped with fresh raspberries and dark chocolate shavings.
+gouter-chocolat | plate | The plate holds a piece of fresh crusty baguette cut open with three squares of dark chocolate inside.
+lassi-mangue | bowl | The bowl holds a smooth thick pale orange mango yogurt drink with small mango cubes in the centre.
+tzatziki-pita | plate | The plate holds a small mound of white tzatziki with grated cucumber, mint and olive oil, surrounded by grilled pita triangles.
+roules-jambon | plate | The plate holds several neat pink ham rolls filled with white cream cheese and a small green pickle, with a slice of dark rye bread.
+pois-chiches-grilles | bowl | The bowl holds golden crispy roasted chickpeas dusted with red paprika.
+barres-avoine | plate | The plate holds two rectangular homemade golden oat bars with visible orange dried apricot pieces and almonds.
+cookies-banane | plate | The plate holds four rustic round oat and banana cookies with melted dark chocolate chunks and walnut pieces.
+poire-comte | plate | The plate holds fresh green pear wedges, pale yellow sticks of comte cheese and a few walnut halves.
+tomates-mozza | plate | The plate holds halved red cherry tomatoes, white mozzarella pieces, fresh basil leaves and a little olive oil, with a small slice of bread.
+chocolat-maison | bowl | The bowl holds thick glossy dark brown hot chocolate with a few chocolate shavings floating in the centre.
+dattes-amande | plate | The plate holds five open brown dates filled with creamy almond butter and a few salt flakes.
+poulet-basquaise | plate | The plate holds pieces of chicken thigh in a tomato sauce with soft red and green pepper strips, next to white rice.
+poulet-yassa | plate | The plate holds golden chicken pieces covered with lots of soft caramelised sliced onions and green olives, next to white rice.
+poulet-tikka | bowl | The bowl holds chicken cubes in a creamy bright orange tikka masala sauce with fresh coriander, next to white basmati rice.
+poulet-teriyaki | bowl | The bowl holds glossy brown teriyaki chicken pieces with sesame seeds, bright green broccoli florets and white rice, in neat sections.
+tajine-poulet | plate | The plate holds chicken pieces in a golden sauce with whole dried apricots, carrot slices, almonds and coriander, on fluffy couscous.
+fajitas-poulet | plate | The plate holds three small soft flour tortillas filled with grilled chicken strips, red pepper strips, onion, salad and a spoonful of white yogurt.
+poulet-roti | plate | The plate holds a golden roast chicken thigh with roasted potato pieces, roasted carrots, onion wedges and thyme.
+curry-thai | bowl | The bowl holds a yellow coconut chicken curry with green beans, red pepper strips and basil leaves, next to white rice.
+dinde-panee | plate | The plate holds a golden crispy breaded turkey cutlet next to a nest of spaghetti with tomato sauce and basil.
+mafe-poulet | plate | The plate holds chicken pieces in a thick orange-brown peanut sauce with sweet potato cubes and carrots, next to white rice.
+gyros-poulet | plate | The plate holds a warm pita bread topped with grilled chicken strips, tomato, cucumber, red onion, salad and white tzatziki sauce.
+club-sandwich | plate | The plate holds a club sandwich cut into two triangles, showing layers of toasted bread, chicken, tomato, lettuce, egg slices and bacon.
+bo-bun | bowl | The bowl holds white rice vermicelli noodles with seared beef strips, grated carrot, cucumber, bean sprouts, mint leaves and chopped peanuts.
+boeuf-carottes | plate | The plate holds tender braised beef chunks in a brown sauce with many round carrot slices, potato pieces and chopped parsley.
+pot-au-feu | plate | The plate holds slices of tender boiled beef with whole carrots, leek pieces, turnip and potatoes in a little clear broth, with small pickles.
+hachis-maison | plate | The plate holds a generous square portion of shepherd's pie with golden browned mashed potato on top and minced beef visible on the side.
+boeuf-stroganoff | plate | The plate holds beef strips and sliced mushrooms in a creamy paprika sauce on tagliatelle, with chopped parsley.
+steak-ecrase | plate | The plate holds a browned minced beef patty, a rustic crushed potato mound with parsley, and bright green beans.
+bibimbap | bowl | The bowl holds a bibimbap: white rice topped with sections of grated carrot, spinach, bean sprouts, minced beef and one fried egg in the centre with sesame seeds.
+tomates-farcies | plate | The plate holds three baked red tomatoes stuffed with browned minced meat, with their tomato lids, on rice with thyme.
+moussaka | plate | The plate holds a square portion of moussaka with layers of aubergine and minced beef and a golden gratinated top, with a slice of bread.
+agneau-ratatouille | plate | The plate holds sliced grilled lamb, colourful ratatouille with courgette, aubergine and red pepper, and fluffy couscous.
+blanquette-veau | plate | The plate holds veal chunks in a pale creamy sauce with carrots, whole small mushrooms and leek, next to white rice.
+porc-ananas | bowl | The bowl holds stir-fried pork strips with pineapple chunks and red pepper in a glossy sweet and sour sauce, next to white rice.
+saucisse-lentilles | plate | The plate holds a grilled sausage cut into thick slices on green lentils with diced carrots and parsley.
+rougail-saucisse | plate | The plate holds sausage slices in a chunky tomato and onion sauce, next to white rice and a spoonful of red kidney beans.
+endives-jambon | plate | The plate holds two endives wrapped in ham, covered with creamy white sauce and golden melted cheese, with small potatoes.
+carbonara-maison | plate | The plate holds spaghetti carbonara with a glossy egg and cheese sauce, crispy bacon pieces, grated parmesan and black pepper.
+piemontaise | bowl | The bowl holds a potato salad with diced potatoes, ham cubes, tomato, sliced pickles, egg quarters and a light creamy dressing on salad leaves.
+saumon-laque | plate | The plate holds a glazed roasted salmon fillet with sesame seeds, brown rice and wilted green spinach.
+cabillaud-papillote | plate | The plate holds an open parchment paper parcel with a white cod fillet, courgette slices, cherry tomatoes, black olives and lemon, next to couscous.
+parmentier-poisson | plate | The plate holds a generous portion of fish pie with golden browned mashed potato on top and white fish and leeks visible on the side.
+moules-potatoes | bowl | The bowl holds many open cooked mussels in their black shells with a light creamy sauce and parsley, with golden potato wedges on one side.
+pates-thon | plate | The plate holds penne pasta with tomato sauce, flaked tuna, black olives, capers and parsley.
+linguine-crevettes | plate | The plate holds linguine with pink shrimp, thin green courgette ribbons, basil and grated parmesan.
+pad-thai-maison | plate | The plate holds pad thai: flat rice noodles with pink shrimp, scrambled egg pieces, bean sprouts, chopped peanuts, chives and a lime wedge.
+maquereau-moutarde | plate | The plate holds a roasted mackerel fillet with a mustard crust on golden potato slices, next to green beans.
+fish-chips | plate | The plate holds two golden breaded cod pieces, oven baked potato fries, bright green peas and a small spoonful of white sauce.
+nicoise-maison | plate | The plate holds a nicoise salad with tuna chunks, boiled egg quarters, green beans, tomato wedges, potato, black olives and anchovies on salad leaves.
+salade-crevettes | plate | The plate holds pink shrimp, pink grapefruit segments, avocado slices and rocket leaves on quinoa with a few mint leaves.
+paella-express | plate | The plate holds yellow paella rice with pink shrimp, chicken pieces, red pepper strips, green peas and a lemon wedge.
+lasagnes-epinards | plate | The plate holds a square portion of lasagne with layers of green spinach, white ricotta and red tomato sauce, and golden melted cheese on top.
+risotto-maison | plate | The plate holds creamy risotto with golden mushrooms, green peas, parmesan shavings and parsley.
+gnocchi-mozza | plate | The plate holds golden pan-fried gnocchi with burst cherry tomatoes, wilted spinach, melted mozzarella pieces and basil.
+minestrone | bowl | The bowl holds a chunky minestrone soup with white beans, small pasta, courgette, carrot and tomato broth, with grated parmesan.
+falafels-maison | plate | The plate holds six golden baked falafel balls, a pita bread, tomato and cucumber pieces, salad and a drizzle of tahini sauce.
+buddha-bowl | bowl | The bowl holds roasted orange sweet potato cubes, golden chickpeas, green kale, purple beetroot slices and quinoa in neat sections, with a tahini drizzle.
+tofu-cacahuete | bowl | The bowl holds rice noodles coated in a light brown peanut sauce with golden tofu cubes, purple cabbage, grated carrot and coriander.
+chili-sin-carne | bowl | The bowl holds a thick vegetarian chili with red and black beans, yellow corn and red pepper in tomato sauce, with white rice on one side.
+salade-grecque | bowl | The bowl holds a Greek salad with large tomato and cucumber chunks, red onion, black olives, chickpeas and a thick piece of white feta with oregano.
+omelette-comte | plate | The plate holds a folded golden omelette filled with sliced mushrooms and melted cheese, with a green salad and one slice of wholemeal bread.
+tempeh-laque | bowl | The bowl holds glossy brown glazed tempeh slices with sesame seeds, brown rice and halved bright green pak choi.
+soupe-pois-casses | bowl | The bowl holds a thick smooth green split pea soup topped with golden bread croutons and a swirl of cream.
+quesadillas | plate | The plate holds golden grilled quesadilla triangles showing melted cheese, black beans and corn, with a spoonful of white yogurt.
+pizza-maison | plate | The plate holds a small whole round pizza with tomato sauce, melted mozzarella, sliced mushrooms, ham and fresh rocket.
+ramen-miso | bowl | The bowl holds a miso ramen with noodles, tofu cubes, sliced shiitake mushrooms, spinach, bean sprouts and a halved soft-boiled egg in clear brown broth.
+couscous-legumes | plate | The plate holds fluffy couscous with large pieces of carrot, turnip and courgette, chickpeas and a light tomato broth, with coriander.
+burger-haricots | plate | The plate holds a burger with a dark black bean patty, avocado, tomato and salad in a round bun, with roasted sweet potato fries.

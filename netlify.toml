@@ -1,0 +1,11 @@
+# Netlify ne garde que l'IA (/api). L'app elle-même est publiée sur GitHub Pages.
+[build]
+  command = "echo rien à construire"
+  publish = "netlify/page"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

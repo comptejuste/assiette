@@ -1,0 +1,57 @@
+.entete { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.moments { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; padding: 2px var(--marge) 4px; scroll-padding-inline: var(--marge); }
+.moments::-webkit-scrollbar { display: none; }
+.moments button { flex: none; font-size: 34px; line-height: 42px; font-weight: 700; letter-spacing: -0.03em; color: var(--encre-titre); transition: color 0.3s; }
+.moments button[aria-selected='true'] { color: var(--encre); }
+
+.vitrine { position: relative; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; margin-top: 14px; padding: 18px calc(50% - var(--pl) / 2) 46px; gap: 26px; }
+.vitrine::-webkit-scrollbar { display: none; }
+.vitrine > button { flex: none; width: var(--pl); height: var(--pl); border-radius: 50%; scroll-snap-align: center; will-change: transform; }
+.legende { position: relative; text-align: center; min-height: 128px; padding: 0 34px; margin-top: -22px; }
+.legende .nom { display: block; width: 100%; text-align: center; }
+.legende .chiffres { display: flex; justify-content: center; gap: 6px; margin-top: 7px; color: var(--encre-2); font-size: 15px; }
+.legende .chiffres b { color: var(--encre); font-weight: 600; }
+.legende .raison { margin-top: 5px; font-size: 15px; color: var(--bleu); font-weight: 500; }
+.gestes { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 14px; }
+
+.menu-jour { width: 100%; display: block; padding: 16px 18px 18px; border-radius: 28px; background: var(--surface); }
+.menu-assiettes { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; justify-items: center; margin-top: 16px; }
+.menu-assiettes > span { display: grid; justify-items: center; gap: 9px; width: 100%; }
+.menu-assiettes em { font-style: normal; font-size: 12px; line-height: 15px; color: var(--encre-2); text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.rayon .defile { gap: 18px; padding-block: 2px 26px; margin-bottom: -26px; }
+.plat-v { width: 136px; }
+.plat-v .t3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; line-height: 1.25; margin-top: 14px; }
+.plat-v .xs { display: block; margin-top: 3px; }
+.plat-l { display: flex; align-items: center; gap: 14px; width: 100%; padding: 9px 0; }
+.plat-l .pousse { display: block; }
+.plat-l .t3 { display: block; }
+.plat-l:active { opacity: 0.6; }
+
+/* ---- Fiche ---- */
+.fiche { position: fixed; inset: 0; z-index: 41; background: var(--bg); display: flex; flex-direction: column; outline: 0; }
+.fiche-barre { position: absolute; z-index: 5; top: calc(var(--haut) + 10px); left: 16px; right: 16px; display: flex; gap: 10px; justify-content: space-between; pointer-events: none; }
+.fiche-barre > * { pointer-events: auto; }
+.fiche-barre .rond { width: 44px; height: 44px; background: var(--verre); -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6); box-shadow: inset 0 0 0 0.5px var(--verre-bord), var(--ombre-verre); }
+.fiche-corps { flex: 1; overflow-y: auto; overflow-x: clip; overscroll-behavior: contain; padding: calc(var(--haut) + 58px) 0 26px; scrollbar-width: none; }
+.fiche-corps::-webkit-scrollbar { display: none; }
+.fiche-photo { display: grid; place-items: center; height: min(82vw, 340px); }
+.fiche h1 { margin-top: 26px; }
+.infos { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: 10px; font-size: 15px; color: var(--encre-2); }
+.infos span { display: inline-flex; align-items: center; gap: 5px; }
+.portion { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.grand-kcal { font: 600 44px/1 var(--chiffres); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.grand-kcal small { font: 500 17px/1 var(--police); letter-spacing: 0; color: var(--encre-2); margin-left: 5px; }
+.ing { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; position: relative; }
+.ing + .ing::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 0.5px; background: var(--filet); }
+.ing b { font-weight: 600; white-space: nowrap; }
+.ing small { font-size: 14px; color: var(--encre-2); margin-left: 7px; font-weight: 400; }
+.etapes { counter-reset: e; }
+.etapes li { position: relative; padding: 0 0 20px 42px; counter-increment: e; line-height: 1.45; }
+.etapes li::before { content: counter(e); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; border-radius: 50%; background: var(--creux); display: grid; place-items: center; font: 600 14px/1 var(--chiffres); }
+.fiche-pied { flex: none; padding: 10px 16px max(var(--bas), 16px); display: flex; gap: 10px; background: var(--bg); box-shadow: 0 -0.5px 0 var(--filet); }
+
+.vide-etat { text-align: center; padding: 46px 24px; display: grid; justify-items: center; gap: 12px; }
+.rond.g48 { width: 52px; height: 52px; }
+.legende .pt { width: 3px; height: 3px; border-radius: 50%; background: var(--encre-3); align-self: center; margin-inline: 3px; flex: none; }
+.legende { animation: apparait 0.35s; }

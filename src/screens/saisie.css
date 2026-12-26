@@ -1,0 +1,27 @@
+.gros-pas { display: flex; align-items: center; justify-content: center; gap: 30px; min-height: 150px; }
+.gros-pas p { min-width: 128px; }
+.gros-pas .nombre { text-align: center; margin-bottom: 6px; }
+.rond.g56 { width: 56px; height: 56px; }
+.rond.bleu-plein { background: var(--bleu); color: var(--sur-bleu); }
+.tourne .ic { animation: tourne 1.1s linear infinite; }
+.nom-edit { resize: none; display: block; field-sizing: content; max-height: 3.7em; min-height: 1.2em; }
+.assiette.photo { overflow: hidden; box-shadow: 0 0 0 5px var(--surface), var(--ombre-petite); }
+.assiette.photo > img { position: static; }
+.assiette.relance::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 40%, rgb(255 255 255 / 0.75)); animation: tourne 1.1s linear infinite; }
+.attente { opacity: 0.45; pointer-events: none; transition: opacity 0.2s; }
+.ligne.enleve .ligne-n { color: var(--encre-3); text-decoration: line-through; }
+.liste .pas { background: var(--creux); }
+.liste .pas b { min-width: 52px; }
+.liste .pas button { width: 38px; }
+
+.res { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 8px 2px; position: relative; }
+.resultats li + li .res::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 0.5px; background: var(--filet); }
+.res:active { opacity: 0.55; }
+.estimer { border-radius: 24px; min-height: 66px; margin-bottom: 8px; }
+.coupe { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.raccourcis { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
+.raccourci { display: grid; justify-items: center; align-content: center; gap: 8px; min-height: 92px; padding: 10px 8px; border-radius: 24px; background: var(--surface); font-size: 13px; line-height: 1.25; font-weight: 500; text-align: center; }
+.saisie-n { width: 84px; text-align: right; font-size: 17px; height: 36px; }
+label.ligne:focus-within { background: var(--creux); }
+label.ligne input:focus-visible { outline: 0; }
+.rond.g52 { width: 48px; height: 48px; cursor: pointer; }
