@@ -123,7 +123,7 @@ endives-jambon | plate | The plate holds a golden brown bubbling cheese gratin o
 carbonara-maison | plate | The plate holds spaghetti carbonara with a glossy egg and cheese sauce, crispy bacon pieces, grated parmesan and black pepper.
 piemontaise | bowl | The bowl holds a potato salad with diced potatoes, ham cubes, tomato, sliced pickles, egg quarters and a light creamy dressing on salad leaves.
 saumon-laque | plate | The plate holds a glazed roasted salmon fillet with sesame seeds, brown rice and wilted green spinach.
-cabillaud-papillote | plate | The plate holds a baked white cod fillet with large tender flakes, lemon slices and dill on top, next to cooked quinoa, zucchini slices and halved cherry tomatoes.
+cabillaud-papillote | plate | The plate holds a baked white cod fillet with large tender flakes, lemon slices and dill on top, next to fine yellow couscous, zucchini slices, halved cherry tomatoes and a few black olives.
 parmentier-poisson | plate | The plate holds a generous portion of fish pie with golden browned mashed potato on top and white fish and leeks visible on the side.
 moules-potatoes | bowl | The bowl holds many open cooked mussels in their black shells with a light creamy sauce and parsley, with golden potato wedges on one side.
 pates-thon | plate | The plate holds penne pasta with tomato sauce, flaked tuna, black olives, capers and parsley.
